@@ -1,8 +1,8 @@
 {
   "extStoreName": {
-    "message": "Расширение-переводчик, двуязычный | OpenImmersive"
+    "message": "Open Immersive Translate: ИИ-переводчик веб и PDF"
   },
   "extDescShort": {
-    "message": "Расширение-переводчик для двуязычного чтения: оригинал и перевод под каждым абзацем. Бесплатно без аккаунта или свой API-ключ."
+    "message": "Двуязычный переводчик: открытый код, приватность, сайты, субтитры. Microsoft/Google бесплатно, ИИ или ключ. PDF: openimmersive.ai"
   }
 }

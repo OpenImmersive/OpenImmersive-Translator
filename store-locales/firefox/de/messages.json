@@ -1,8 +1,8 @@
 {
   "extStoreName": {
-    "message": "Übersetzer-Erweiterung | OpenImmersive"
+    "message": "Open Immersive Translate: KI-Übersetzer, Web & PDF"
   },
   "extDescShort": {
-    "message": "Übersetzer-Erweiterung zum zweisprachigen Lesen: Original und Übersetzung untereinander. Gratis ohne Konto oder mit eigenem API-Key."
+    "message": "Open-Source-Übersetzer, privat, zweisprachig: Web, Untertitel. Microsoft/Google gratis, KI oder eigener Key. PDF: openimmersive.ai"
   }
 }

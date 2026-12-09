@@ -1,29 +1,348 @@
 {
-  "optFeatureCounts": {"message": "번역 기능 사용 횟수를 OpenImmersive와 공유 (URL, 파일 이름, 텍스트 제외)"},
+  "optFeatureCounts": {
+    "message": "번역 기능 사용 횟수를 OpenImmersive와 공유 (URL, 파일 이름, 텍스트 제외)"
+  },
   "extStoreName": {
-    "message": "번역 확장 프로그램 - 이중 언어 페이지 번역, 무료 오픈소스 | OpenImmersive"
+    "message": "Open Immersive Translate: AI·웹·PDF 번역기 | 오픈소스, 개인정보 보호"
   },
   "extDescShort": {
-    "message": "원문 아래에 번역문을 보여 주는 이중 언어 번역 확장 프로그램입니다. 무료 엔진은 가입이 필요 없고, DeepL, OpenAI, DeepSeek API 키를 직접 넣을 수 있습니다. 199개 언어를 지원합니다."
+    "message": "오픈소스, 개인정보 보호 우선의 이중 언어 번역기. 웹과 자막 파일 지원. Microsoft·Google 무료 번역은 가입 불필요, AI나 내 키도 사용 가능. PDF는 openimmersive.ai에서."
   },
-  "errFastQuota": {"message": "이번 달 Fast 한도에 도달했습니다. 다음 달에 다시 시도하세요."},
-  "acctFastPlus": {"message": "Plus 보기 · 월 Fast 1,000만 자"},
+  "errFastQuota": {
+    "message": "이번 달 Fast 한도에 도달했습니다. 다음 달에 다시 시도하세요."
+  },
+  "acctFastPlus": {
+    "message": "Plus 보기 · 월 Fast 1,000만 자"
+  },
   "errOutOfCredits": {
     "message": "Standard 또는 Premium을 이용할 크레딧이 부족합니다. 계속하려면 크레딧을 구매하거나 구독하세요. 무료 Google 번역도 이용할 수 있습니다."
   },
   "acctBuyCredits": {
     "message": "크레딧 구매"
   },
-  "acctUseGoogle": {
-    "message": "무료 Google 번역 사용"
+  "acctUseFree": {
+    "message": "Fast 사용"
   },
   "comparePagePrompt": {
     "message": "Standard AI로 이 페이지를 다시 번역해 비교해 보세요. 약 $COST$ 크레딧이 필요합니다.",
     "placeholders": {
-      "cost": { "content": "$1" }
+      "cost": {
+        "content": "$1"
+      }
     }
   },
   "comparePageAction": {
     "message": "Standard로 비교"
+  },
+  "popupFastFree": {
+    "message": "무료"
+  },
+  "optAutoLanguages": {
+    "message": "항상 번역할 언어"
+  },
+  "optModelName": {
+    "message": "모델 이름"
+  },
+  "optEngineFree": {
+    "message": "Fast"
+  },
+  "optEngineKeyGroup": {
+    "message": "사용자 지정 API 키"
+  },
+  "popupChooseProvider": {
+    "message": "서비스 제공업체 선택"
+  },
+  "optEngineStandard": {
+    "message": "Standard — 문맥을 고려하는 AI 번역"
+  },
+  "optEnginePremium": {
+    "message": "Premium — 전문 작업을 위한 AI 번역"
+  },
+  "optEngineMicrosoft": {
+    "message": "Microsoft Translator"
+  },
+  "optEngineGoogle": {
+    "message": "Google Translate"
+  },
+  "optEngineMyMemory": {
+    "message": "MyMemory"
+  },
+  "optEngineDeepL": {
+    "message": "DeepL"
+  },
+  "optEngineDeepSeek": {
+    "message": "DeepSeek"
+  },
+  "optEngineHint": {
+    "message": "Fast는 로그인 없이 무료로 사용할 수 있습니다. 기본 Microsoft가 실패하면 Google, MyMemory 순서로 시도합니다. 브라우저가 제공업체에 직접 연결합니다. Standard와 Premium은 계정 크레딧을 사용합니다."
+  },
+  "optAccountHint": {
+    "message": "Fast는 로그인 없이 무료로 사용할 수 있습니다. 기본 Microsoft가 실패하면 Google, MyMemory 순서로 시도합니다. 브라우저가 제공업체에 직접 연결합니다. Standard와 Premium은 계정 크레딧을 사용합니다."
+  },
+  "welcomeEngines": {
+    "message": "Fast는 로그인 없이 무료로 사용할 수 있습니다. 기본 Microsoft가 실패하면 Google, MyMemory 순서로 시도합니다. 브라우저가 제공업체에 직접 연결합니다. Standard와 Premium은 계정 크레딧을 사용합니다."
+  },
+  "acctDismiss": {
+    "message": "닫다"
+  },
+  "acctLogIn": {
+    "message": "로그인"
+  },
+  "extName": {
+    "message": "OpenImmersive Translator"
+  },
+  "optReplace": {
+    "message": "번역만"
+  },
+  "optShow": {
+    "message": "보여주다"
+  },
+  "popupAccountCredits": {
+    "message": "$COUNT$학점",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupAllLanguages": {
+    "message": "모든 $COUNT$개 언어…",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupAlwaysSite": {
+    "message": "이 사이트를 항상 번역하세요"
+  },
+  "popupHover": {
+    "message": "번역 위에 마우스를 올려놓습니다(단락 위에 Alt를 누르고 있음)."
+  },
+  "popupMoreSettings": {
+    "message": "설정"
+  },
+  "popupPdfLink": {
+    "message": "📄 PDF 번역(레이아웃 유지) →"
+  },
+  "popupSignupAI": {
+    "message": "로그인하여 Standard 및 Premium 사용"
+  },
+  "popupSignupCredits": {
+    "message": "🎉 무료로 가입하고 $COUNT$ AI 크레딧을 받으세요",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupSwitched": {
+    "message": "$1로 전환"
+  },
+  "popupTranslatePage": {
+    "message": "이 페이지를 번역하세요"
+  },
+  "popupTryStandard": {
+    "message": "$COUNT$ 크레딧으로 로그인했습니다. 이 페이지를 Standard로 번역하시겠습니까?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAI": {
+    "message": "AI · 크레딧을 사용합니다"
+  },
+  "uiBrowser": {
+    "message": "브라우저에서 미리 선택되었습니다."
+  },
+  "uiChange": {
+    "message": "언제든지 팝업에서 변경하세요."
+  },
+  "uiClick": {
+    "message": "딸깍 하는 소리"
+  },
+  "uiContext": {
+    "message": "상황 인식 AI 번역"
+  },
+  "uiDefault": {
+    "message": "기본"
+  },
+  "uiDevice": {
+    "message": "이 기기에만 저장됨"
+  },
+  "uiDirect": {
+    "message": "Fast 직행"
+  },
+  "uiFast": {
+    "message": "Fast · 무료, 로그인 없음"
+  },
+  "uiFile": {
+    "message": "파일 번역 →"
+  },
+  "uiFree": {
+    "message": "무료"
+  },
+  "uiKeep": {
+    "message": "Fast 유지"
+  },
+  "uiKey": {
+    "message": "내 API 키"
+  },
+  "uiLang": {
+    "message": "언어를 선택하세요"
+  },
+  "uiLater": {
+    "message": "지금은 아님"
+  },
+  "uiLicense": {
+    "message": "GitHub의 AGPL-3.0"
+  },
+  "uiLocal": {
+    "message": "열쇠는 지역적으로 유지됩니다"
+  },
+  "uiModes": {
+    "message": "나란히 또는 번역 전용"
+  },
+  "uiOffer": {
+    "message": "이 페이지를 번역하려면 Standard을 사용하시겠습니까?"
+  },
+  "uiOffice": {
+    "message": "Office 파일"
+  },
+  "uiOnSite": {
+    "message": "openimmersive.ai에서"
+  },
+  "uiOneClick": {
+    "message": "↑ 한 번의 클릭으로 모든 페이지를 번역할 수 있습니다"
+  },
+  "uiOpen": {
+    "message": "오픈 소스"
+  },
+  "uiOpenPage": {
+    "message": "페이지 열기 →"
+  },
+  "uiPdf": {
+    "message": "PDF, 레이아웃 유지"
+  },
+  "uiPdfLink": {
+    "message": "PDF 번역 →"
+  },
+  "uiPin": {
+    "message": "도구 모음에 고정"
+  },
+  "uiProfessional": {
+    "message": "까다롭고 전문적인 텍스트용"
+  },
+  "uiServers": {
+    "message": "우리 서버를 통하지 않고"
+  },
+  "uiService": {
+    "message": "서비스"
+  },
+  "uiSettings": {
+    "message": "설정 열기 →"
+  },
+  "uiSide": {
+    "message": "나란히"
+  },
+  "uiSign": {
+    "message": "무료로 가입하세요"
+  },
+  "uiSiteFree": {
+    "message": "웹사이트에서 무료"
+  },
+  "uiStandard": {
+    "message": "Standard을 사용하세요"
+  },
+  "uiStep1": {
+    "message": "1단계"
+  },
+  "uiStep2": {
+    "message": "2단계"
+  },
+  "uiStep3": {
+    "message": "3단계"
+  },
+  "uiSubtitle": {
+    "message": "자막 및 텍스트 파일"
+  },
+  "uiThen": {
+    "message": "그 다음에"
+  },
+  "uiTry": {
+    "message": "사용해 보세요"
+  },
+  "uiWeb": {
+    "message": "모든 웹페이지"
+  },
+  "welcomeHover": {
+    "message": "호버 번역"
+  },
+  "welcomeHoverBody": {
+    "message": "번역하려면 단락 위에 Alt를 누르세요."
+  },
+  "welcomeLead": {
+    "message": "세 가지 빠른 단계."
+  },
+  "welcomePDF": {
+    "message": "PDF 번역"
+  },
+  "welcomePin": {
+    "message": "1. 고정하세요"
+  },
+  "welcomePinBody": {
+    "message": "브라우저 도구 모음에 확장 프로그램을 고정하세요."
+  },
+  "welcomeSelect": {
+    "message": "선택 번역"
+  },
+  "welcomeSelectBody": {
+    "message": "구절을 번역하려면 텍스트를 선택하세요."
+  },
+  "welcomeSignup": {
+    "message": "가입"
+  },
+  "welcomeSignupAI": {
+    "message": "Standard와 Premium은 openimmersive.ai 계정의 크레딧을 사용합니다."
+  },
+  "welcomeTitle": {
+    "message": "OpenImmersive 번역기에 오신 것을 환영합니다."
+  },
+  "welcomeTranslate": {
+    "message": "번역하다"
+  },
+  "welcomeTry": {
+    "message": "2. 시도해 보세요"
+  },
+  "welcomeTryTitle": {
+    "message": "이제 준비가 되었습니다. 바로 여기에서 시도해 보세요."
+  },
+  "welcomeUse": {
+    "message": "3. 페이지 번역"
+  },
+  "welcomeUseBody": {
+    "message": "웹페이지를 열고 Alt+T를 눌러 번역을 확인하세요."
+  },
+  "cardLogin": {
+    "message": "Standard와 Premium을 사용하려면 AI 크레딧이 필요합니다"
+  },
+  "cardEmpty": {
+    "message": "AI 크레딧을 모두 사용했습니다"
+  },
+  "cardBuyBody": {
+    "message": "Standard와 Premium을 계속 사용하려면 크레딧을 구매하세요. Fast는 무료입니다."
+  },
+  "cardLimit": {
+    "message": "이번 달 AI 사용 한도에 도달했습니다"
+  },
+  "cardFast": {
+    "message": "Fast로 전환"
+  },
+  "optSignIn": {
+    "message": "로그인 / 가입"
+  },
+  "optAcctSignedOut": {
+    "message": "로그아웃 상태입니다. 가입은 무료입니다. ‘로그인 / 가입’을 누르고 웹사이트에서 절차를 마친 후 돌아와 새로고침하세요."
   }
 }

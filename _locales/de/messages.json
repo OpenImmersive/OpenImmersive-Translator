@@ -1,29 +1,348 @@
 {
-  "optFeatureCounts": {"message": "Nutzungshäufigkeit der Übersetzungsfunktionen mit OpenImmersive teilen (ohne URLs, Dateinamen oder Texte)"},
+  "optFeatureCounts": {
+    "message": "Nutzungshäufigkeit der Übersetzungsfunktionen mit OpenImmersive teilen (ohne URLs, Dateinamen oder Texte)"
+  },
   "extStoreName": {
-    "message": "Übersetzer-Erweiterung - Webseite zweisprachig, kostenlos | OpenImmersive"
+    "message": "Open Immersive Translate: KI-, Web- & PDF-Übersetzer | Open Source, privat"
   },
   "extDescShort": {
-    "message": "Übersetzer-Erweiterung zum zweisprachigen Lesen: Original und Übersetzung untereinander. Gratis ohne Konto oder mit eigenem API-Key."
+    "message": "Open-Source-Übersetzer, privat, zweisprachig: Web, Untertitel. Microsoft/Google gratis, KI oder eigener Key. PDF: openimmersive.ai"
   },
-  "errFastQuota": {"message": "Das monatliche Fast-Limit ist erreicht. Versuche es nächsten Monat erneut."},
-  "acctFastPlus": {"message": "Plus ansehen · 10 Millionen Fast-Zeichen pro Monat"},
+  "errFastQuota": {
+    "message": "Das monatliche Fast-Limit ist erreicht. Versuche es nächsten Monat erneut."
+  },
+  "acctFastPlus": {
+    "message": "Plus ansehen · 10 Millionen Fast-Zeichen pro Monat"
+  },
   "errOutOfCredits": {
     "message": "Dein Guthaben reicht für Standard oder Premium nicht aus. Kaufe Credits oder schließe ein Abo ab, um weiterzumachen. Alternativ kannst du Google kostenlos nutzen."
   },
   "acctBuyCredits": {
     "message": "Credits kaufen"
   },
-  "acctUseGoogle": {
-    "message": "Google kostenlos nutzen"
+  "acctUseFree": {
+    "message": "Fast verwenden"
   },
   "comparePagePrompt": {
     "message": "Übersetze diese Seite zum Vergleich erneut mit Standard-KI. Etwa $COST$ Credits.",
     "placeholders": {
-      "cost": { "content": "$1" }
+      "cost": {
+        "content": "$1"
+      }
     }
   },
   "comparePageAction": {
     "message": "Mit Standard vergleichen"
+  },
+  "popupFastFree": {
+    "message": "Kostenlos"
+  },
+  "optAutoLanguages": {
+    "message": "Immer zu übersetzende Sprachen"
+  },
+  "optModelName": {
+    "message": "Modellname"
+  },
+  "optEngineFree": {
+    "message": "Fast"
+  },
+  "optEngineKeyGroup": {
+    "message": "Eigener API-Schlüssel"
+  },
+  "popupChooseProvider": {
+    "message": "Anbieter auswählen"
+  },
+  "optEngineStandard": {
+    "message": "Standard — Kontextbezogene KI-Übersetzung"
+  },
+  "optEnginePremium": {
+    "message": "Premium — KI-Übersetzung für anspruchsvolle Texte"
+  },
+  "optEngineMicrosoft": {
+    "message": "Microsoft Translator"
+  },
+  "optEngineGoogle": {
+    "message": "Google Translate"
+  },
+  "optEngineMyMemory": {
+    "message": "MyMemory"
+  },
+  "optEngineDeepL": {
+    "message": "DeepL"
+  },
+  "optEngineDeepSeek": {
+    "message": "DeepSeek"
+  },
+  "optEngineHint": {
+    "message": "Fast ist kostenlos und erfordert keine Anmeldung. Microsoft ist voreingestellt. Bei Bedarf folgen Google und MyMemory. Der Browser verbindet sich direkt mit den Anbietern. Standard und Premium verwenden Guthaben aus dem Konto."
+  },
+  "optAccountHint": {
+    "message": "Fast ist kostenlos und erfordert keine Anmeldung. Microsoft ist voreingestellt. Bei Bedarf folgen Google und MyMemory. Der Browser verbindet sich direkt mit den Anbietern. Standard und Premium verwenden Guthaben aus dem Konto."
+  },
+  "welcomeEngines": {
+    "message": "Fast ist kostenlos und erfordert keine Anmeldung. Microsoft ist voreingestellt. Bei Bedarf folgen Google und MyMemory. Der Browser verbindet sich direkt mit den Anbietern. Standard und Premium verwenden Guthaben aus dem Konto."
+  },
+  "acctDismiss": {
+    "message": "Schließen"
+  },
+  "acctLogIn": {
+    "message": "Einloggen"
+  },
+  "extName": {
+    "message": "OpenImmersive Translator"
+  },
+  "optReplace": {
+    "message": "Nur Übersetzung"
+  },
+  "optShow": {
+    "message": "Zeigen"
+  },
+  "popupAccountCredits": {
+    "message": "$COUNT$ Credits",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupAllLanguages": {
+    "message": "Alle $COUNT$ Sprachen…",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupAlwaysSite": {
+    "message": "Übersetzen Sie diese Seite immer"
+  },
+  "popupHover": {
+    "message": "Hover-Übersetzung (Alt über einem Absatz halten)"
+  },
+  "popupMoreSettings": {
+    "message": "Einstellungen"
+  },
+  "popupPdfLink": {
+    "message": "📄 Übersetzen Sie ein PDF (Layout bleibt erhalten) →"
+  },
+  "popupSignupAI": {
+    "message": "Melden Sie sich an, um Standard und Premium zu nutzen"
+  },
+  "popupSignupCredits": {
+    "message": "🎉 Melden Sie sich kostenlos an und erhalten Sie $COUNT$ AI-Credits",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupSwitched": {
+    "message": "Auf $1 umgestellt"
+  },
+  "popupTranslatePage": {
+    "message": "Übersetzen Sie diese Seite"
+  },
+  "popupTryStandard": {
+    "message": "Angemeldet mit $COUNT$ Credits. Diese Seite mit Standard übersetzen?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAI": {
+    "message": "KI · verwendet Credits"
+  },
+  "uiBrowser": {
+    "message": "Von Ihrem Browser vorausgewählt."
+  },
+  "uiChange": {
+    "message": "Ändern Sie es jederzeit im Popup."
+  },
+  "uiClick": {
+    "message": "Klicken"
+  },
+  "uiContext": {
+    "message": "Kontextbewusste KI-Übersetzung"
+  },
+  "uiDefault": {
+    "message": "Standard"
+  },
+  "uiDevice": {
+    "message": "Nur auf diesem Gerät gespeichert"
+  },
+  "uiDirect": {
+    "message": "Fast geht direkt"
+  },
+  "uiFast": {
+    "message": "Fast · kostenlos, keine Anmeldung"
+  },
+  "uiFile": {
+    "message": "Übersetzen Sie eine Datei →"
+  },
+  "uiFree": {
+    "message": "Kostenlos"
+  },
+  "uiKeep": {
+    "message": "Behalten Sie Fast"
+  },
+  "uiKey": {
+    "message": "Eigener API-Schlüssel"
+  },
+  "uiLang": {
+    "message": "Wählen Sie Ihre Sprache"
+  },
+  "uiLater": {
+    "message": "Nicht jetzt"
+  },
+  "uiLicense": {
+    "message": "AGPL-3.0 auf GitHub"
+  },
+  "uiLocal": {
+    "message": "Schlüssel bleiben vor Ort"
+  },
+  "uiModes": {
+    "message": "Nur nebeneinander oder nur Übersetzung"
+  },
+  "uiOffer": {
+    "message": "Verwenden Sie Standard, um diese Seite zu übersetzen?"
+  },
+  "uiOffice": {
+    "message": "Office-Dateien"
+  },
+  "uiOnSite": {
+    "message": "Auf openimmersive.ai"
+  },
+  "uiOneClick": {
+    "message": "↑ Ein Klick zum Übersetzen einer beliebigen Seite"
+  },
+  "uiOpen": {
+    "message": "Open Source"
+  },
+  "uiOpenPage": {
+    "message": "Öffnen Sie eine Seite →"
+  },
+  "uiPdf": {
+    "message": "PDF, Layout beibehalten"
+  },
+  "uiPdfLink": {
+    "message": "Übersetzen Sie ein PDF →"
+  },
+  "uiPin": {
+    "message": "An Symbolleiste anheften"
+  },
+  "uiProfessional": {
+    "message": "Für anspruchsvolle, professionelle Texte"
+  },
+  "uiServers": {
+    "message": "Nicht über unsere Server"
+  },
+  "uiService": {
+    "message": "Service"
+  },
+  "uiSettings": {
+    "message": "Öffnen Sie die Einstellungen →"
+  },
+  "uiSide": {
+    "message": "Nebeneinander"
+  },
+  "uiSign": {
+    "message": "Melden Sie sich kostenlos an"
+  },
+  "uiSiteFree": {
+    "message": "Kostenlos auf der Website"
+  },
+  "uiStandard": {
+    "message": "Verwenden Sie Standard"
+  },
+  "uiStep1": {
+    "message": "Schritt 1"
+  },
+  "uiStep2": {
+    "message": "Schritt 2"
+  },
+  "uiStep3": {
+    "message": "Schritt 3"
+  },
+  "uiSubtitle": {
+    "message": "Untertitel- und Textdateien"
+  },
+  "uiThen": {
+    "message": "Dann"
+  },
+  "uiTry": {
+    "message": "Probieren Sie es aus"
+  },
+  "uiWeb": {
+    "message": "Jede Webseite"
+  },
+  "welcomeHover": {
+    "message": "Hover-Übersetzung"
+  },
+  "welcomeHoverBody": {
+    "message": "Halten Sie die Alt-Taste über einem Absatz, um ihn zu übersetzen."
+  },
+  "welcomeLead": {
+    "message": "Drei schnelle Schritte."
+  },
+  "welcomePDF": {
+    "message": "Übersetzen Sie ein PDF"
+  },
+  "welcomePin": {
+    "message": "1. Stecken Sie es fest"
+  },
+  "welcomePinBody": {
+    "message": "Hängen Sie die Erweiterung an die Symbolleiste Ihres Browsers an."
+  },
+  "welcomeSelect": {
+    "message": "Auswahlübersetzung"
+  },
+  "welcomeSelectBody": {
+    "message": "Wählen Sie Text aus, um eine Passage zu übersetzen."
+  },
+  "welcomeSignup": {
+    "message": "Melden Sie sich an"
+  },
+  "welcomeSignupAI": {
+    "message": "Standard und Premium verwenden Guthaben aus Ihrem openimmersive.ai-Konto."
+  },
+  "welcomeTitle": {
+    "message": "Willkommen beim OpenImmersive Translator"
+  },
+  "welcomeTranslate": {
+    "message": "Übersetzen"
+  },
+  "welcomeTry": {
+    "message": "2. Probieren Sie es aus"
+  },
+  "welcomeTryTitle": {
+    "message": "Du bist bereit. Probieren Sie es gleich hier aus."
+  },
+  "welcomeUse": {
+    "message": "3. Übersetzen Sie eine Seite"
+  },
+  "welcomeUseBody": {
+    "message": "Öffnen Sie eine Webseite und drücken Sie Alt+T, um die Übersetzung anzuzeigen."
+  },
+  "cardLogin": {
+    "message": "Standard und Premium benötigen KI-Credits"
+  },
+  "cardEmpty": {
+    "message": "Ihre KI-Credits sind aufgebraucht"
+  },
+  "cardBuyBody": {
+    "message": "Kaufen Sie Credits, um Standard und Premium weiter zu nutzen. Fast bleibt kostenlos."
+  },
+  "cardLimit": {
+    "message": "Ihr monatliches KI-Limit ist erreicht"
+  },
+  "cardFast": {
+    "message": "Stattdessen Fast nutzen"
+  },
+  "optSignIn": {
+    "message": "Anmelden / Registrieren"
+  },
+  "optAcctSignedOut": {
+    "message": "Sie sind nicht angemeldet. Die Registrierung ist kostenlos. Klicken Sie auf „Anmelden / Registrieren“, schließen Sie den Vorgang auf der Website ab und aktualisieren Sie anschließend diese Seite."
   }
 }

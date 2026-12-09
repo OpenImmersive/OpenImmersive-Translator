@@ -8,7 +8,7 @@ const t = (k, ...subs) => YLI18n.t(k, subs.length ? subs.map(String) : undefined
 // 语言下拉全部从共享表生成：设置页给全量 199 种，输入框翻译同样全量
 // （写外语的场景没理由比读外语少选项）。
 function fillLanguageSelects() {
-  for (const sel of [document.getElementById('defLang'), document.getElementById('selInputLang')]) {
+  for (const sel of [document.getElementById('defLang'), document.getElementById('selInputLang'), document.getElementById('autoTranslateLangs')]) {
     if (!sel || sel.options.length) continue;
     const toInput = sel.id === 'selInputLang';
     for (const [code, en, zh] of YLLangs.ALL) {
@@ -24,7 +24,7 @@ function fillLanguageSelects() {
 async function loadSettings() {
   fillLanguageSelects();
   const data = await getStorage([
-    'targetLang', 'engine', 'displayMode', 'apiKeys', 'sensitiveMask',
+    'targetLang', 'engine', 'displayMode', 'apiKeys', 'apiModels', 'sensitiveMask', 'floatBall', 'autoTranslateLangs',
     'hoverTranslate', 'hoverKey', 'selectionTranslate',
     'inputTranslate', 'inputTargetLang', 'shareFeatureCounts'
   ]);
@@ -46,8 +46,13 @@ async function loadSettings() {
   document.getElementById('selInputLang').value = data.inputTargetLang || 'en';
 
   // 高级
-  document.getElementById('defEngine').value = data.engine || 'google';
+  document.getElementById('defEngine').value = data.engine || 'microsoft';
   document.getElementById('maskSensitive').checked = !!data.sensitiveMask;
+  document.getElementById('swFloatBall').checked = data.floatBall !== false;
+  const autoLanguages = new Set(data.autoTranslateLangs || []);
+  for (const option of document.getElementById('autoTranslateLangs').options) option.selected = autoLanguages.has(option.value);
+  document.getElementById('openaiModel').value = data.apiModels?.openai || '';
+  document.getElementById('deepseekModel').value = data.apiModels?.deepseek || '';
   const keys = data.apiKeys || {};
   document.getElementById('keyDeepL').value = keys.deepl || '';
   document.getElementById('keyDeepSeek').value = keys.deepseek || '';
@@ -80,6 +85,12 @@ document.getElementById('btnSave').addEventListener('click', async () => {
     inputTranslate: document.getElementById('swInput').checked,
     inputTargetLang: document.getElementById('selInputLang').value,
     engine: document.getElementById('defEngine').value,
+    floatBall: document.getElementById('swFloatBall').checked,
+    autoTranslateLangs: Array.from(document.getElementById('autoTranslateLangs').selectedOptions, option => option.value),
+    apiModels: {
+      openai: document.getElementById('openaiModel').value.trim(),
+      deepseek: document.getElementById('deepseekModel').value.trim()
+    },
     sensitiveMask: document.getElementById('maskSensitive').checked,
     apiKeys: {
       deepl: document.getElementById('keyDeepL').value.trim(),
@@ -140,6 +151,7 @@ function showSignedIn(signedIn) {
 async function refreshOiAccount() {
   const el = document.getElementById('oiAcctStatus');
   const next = document.getElementById('oiAcctNext');
+  el.removeAttribute('data-i18n');
   el.textContent = t('optChecking');
   next.style.display = 'none';
   showSignedIn(false);
@@ -218,7 +230,7 @@ if (fileInput) {
       return;
     }
 
-    const { targetLang = 'zh-CN', engine = 'google' } = await getStorage(['targetLang', 'engine']);
+    const { targetLang = 'zh-CN', engine = 'microsoft' } = await getStorage(['targetLang', 'engine']);
     const api = typeof browser !== 'undefined' ? browser : chrome;
     const text = await file.text();
 

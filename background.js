@@ -34,7 +34,9 @@ function storageGet(keys) {
 api.commands.onCommand.addListener(async (command) => {
   if (command === 'toggle-translation') {
     const [tab] = await api.tabs.query({ active: true, currentWindow: true });
-    if (tab) {
+    if (tab?.url === api.runtime.getURL('welcome.html')) {
+      api.runtime.sendMessage({type:'welcomeTranslate', tabId:tab.id}).catch(() => {});
+    } else if (tab) {
       api.tabs.sendMessage(tab.id, { type: 'toggleTranslation' }).catch(() => {});
     }
   }
@@ -98,8 +100,9 @@ api.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
   if (message.type === 'translate') {
-    translate(message)
-      .then(result => sendResponse({ success: true, translation: result }))
+    let fallbackEngine;
+    translate(message, name => { fallbackEngine = name; })
+      .then(result => sendResponse({ success: true, translation: result, fallbackEngine }))
       .catch(err => sendResponse({ success: false, error: err.message, code: err.code, site: err.site }));
     return true; // 保持异步通道
   }
@@ -154,7 +157,7 @@ function siteLoginPath(locale) {
   if (base === 'zh') {
     return /(?:^|-)(hant|tw|hk|mo)(?:-|$)/.test(lang) ? '/zh-tw' : '/zh';
   }
-  return ['ja', 'ko', 'es', 'pt'].includes(base) ? '/' + base : '/';
+  return ['ja', 'ko', 'es', 'pt', 'ru'].includes(base) ? '/' + base : '/';
 }
 
 async function openSiteLogin() {
@@ -181,7 +184,7 @@ async function oiAuthStatus() {
   if (resp.status === 404) return { success: true, site, available: false, user: null };
   let data = {};
   try { data = await resp.json(); } catch (_) { /* 非 JSON 视作未登录 */ }
-  return { success: true, site, available: true, user: (data && data.user) || null };
+  return { success: true, site, available: true, user: (data && data.user) || null, signupBonusCredits: data.signupBonusCredits };
 }
 
 // Serialize the counter across tabs so simultaneous pages cannot both claim the offer.
@@ -213,10 +216,10 @@ async function compareOffer(chars, tabId) {
 
 // ===== 翻译入口 =====
 
-async function translate({ text, engine, targetLang, sourceLang = 'auto' }) {
+async function translate({ text, engine, targetLang, sourceLang = 'auto' }, onFallback) {
   if (!text || !text.trim()) return '';
 
-  const { apiKeys = {}, sensitiveMask = false } = await storageGet(['apiKeys', 'sensitiveMask']);
+  const { apiKeys = {}, apiModels = {}, sensitiveMask = false } = await storageGet(['apiKeys', 'apiModels', 'sensitiveMask']);
 
   // 脱敏：发送前在本地把敏感信息换成占位符，翻译返回后还原
   let masked = null;
@@ -230,11 +233,11 @@ async function translate({ text, engine, targetLang, sourceLang = 'auto' }) {
     case 'oi-standard': result = await translateViaSite(text, targetLang, sourceLang, 'standard'); break;
     case 'oi-premium':  result = await translateViaSite(text, targetLang, sourceLang, 'premium'); break;
     case 'deepl':     result = await translateDeepL(text, targetLang, sourceLang, apiKeys.deepl); break;
-    case 'openai':    result = await translateOpenAI(text, targetLang, sourceLang, apiKeys.openai); break;
-    case 'deepseek':  result = await translateDeepSeek(text, targetLang, sourceLang, apiKeys.deepseek); break;
+    case 'openai':    result = await translateOpenAI(text, targetLang, sourceLang, apiKeys.openai, apiModels.openai); break;
+    case 'deepseek':  result = await translateDeepSeek(text, targetLang, sourceLang, apiKeys.deepseek, apiModels.deepseek); break;
     case 'libretranslate': result = await translateLibre(text, targetLang, sourceLang, apiKeys.libretranslate_url, apiKeys.libretranslate); break;
     // 免费引擎（含未识别的引擎名）走互为备份的链条，见 translateFree。
-    default:          result = await translateFree(engine, text, targetLang, sourceLang);
+    default:          result = await translateFree(engine, text, targetLang, sourceLang, onFallback);
   }
 
   if (masked && masked.entities.length) {
@@ -317,11 +320,11 @@ function siteLangName(code) {
 // 自带 Key 的引擎和官网 AI 档不参与——它们的失败是配置或额度问题，
 // 静默换引擎只会掩盖真正的原因。
 
-const FREE_CHAIN = ['google', 'microsoft', 'mymemory'];
+const FREE_CHAIN = ['microsoft', 'google', 'mymemory'];
 const FREE_IMPL = {
-  google:    (text, tl, sl) => translateGoogle(text, tl, sl),
-  microsoft: (text, tl, sl) => translateMicrosoft(text, tl, sl),
-  mymemory:  (text, tl, sl) => translateMyMemory(text, tl, sl),
+  google:    (text, tl, sl, signal) => translateGoogle(text, tl, sl, signal),
+  microsoft: (text, tl, sl, signal) => translateMicrosoft(text, tl, sl, signal),
+  mymemory:  (text, tl, sl, signal) => translateMyMemory(text, tl, sl, signal),
 };
 
 // 刚失败过的引擎降到顺位末尾：一整页几十个块各自先撞一次同一面墙，
@@ -342,19 +345,27 @@ function freeOrder(startEngine) {
 // 免费引擎没有上下文，短缩写会被猜成别的词（LLM→法学硕士）：送出前换成占位符
 //（规则见 sensitive-mask.js 的 keepAcronyms），译文回来换回。占位符被弄丢就
 // 按原文再问一次——缩写被意译好过缩写消失。
-async function translateFree(startEngine, text, targetLang, sourceLang) {
+async function translateFree(startEngine, text, targetLang, sourceLang, onFallback) {
   const kept = typeof YLSensitive !== 'undefined' ? YLSensitive.keepAcronyms(text) : { text, tokens: [] };
-  if (!kept.tokens.length) return translateFreeChain(startEngine, text, targetLang, sourceLang);
-  const out = await translateFreeChain(startEngine, kept.text, targetLang, sourceLang);
+  if (!kept.tokens.length) return translateFreeChain(startEngine, text, targetLang, sourceLang, onFallback);
+  const out = await translateFreeChain(startEngine, kept.text, targetLang, sourceLang, onFallback);
   const restored = YLSensitive.restoreCounting(out, kept.tokens);
-  return restored.missing ? translateFreeChain(startEngine, text, targetLang, sourceLang) : restored.text;
+  return restored.missing ? translateFreeChain(startEngine, text, targetLang, sourceLang, onFallback) : restored.text;
 }
 
-async function translateFreeChain(startEngine, text, targetLang, sourceLang) {
+async function translateFreeChain(startEngine, text, targetLang, sourceLang, onFallback) {
   const errors = [];
   for (const name of freeOrder(startEngine)) {
     try {
-      const out = await FREE_IMPL[name](text, targetLang, sourceLang);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      let out;
+      try {
+        out = await FREE_IMPL[name](text, targetLang, sourceLang, controller.signal);
+      } finally {
+        clearTimeout(timer);
+      }
+      if (name !== startEngine) onFallback?.(name);
       freeCooldown.delete(name);
       return out;
     } catch (err) {
@@ -367,7 +378,7 @@ async function translateFreeChain(startEngine, text, targetLang, sourceLang) {
 
 // ===== Google Translate（非官方免费接口，无需Key）=====
 
-async function translateGoogle(text, targetLang, sourceLang = 'auto') {
+async function translateGoogle(text, targetLang, sourceLang = 'auto', signal) {
   const url = new URL('https://translate.googleapis.com/translate_a/single');
   url.searchParams.set('client', 'gtx');
   url.searchParams.set('sl', sourceLang);
@@ -375,7 +386,7 @@ async function translateGoogle(text, targetLang, sourceLang = 'auto') {
   url.searchParams.set('dt', 't');
   url.searchParams.set('q', text);
 
-  const resp = await fetch(url.toString());
+  const resp = await fetch(url.toString(), { signal });
   if (!resp.ok) throw new Error(`Google: HTTP ${resp.status}`);
 
   const data = await resp.json();
@@ -397,10 +408,10 @@ const MS_PAGE = 'https://www.bing.com/translator';
 const MS_API = 'https://www.bing.com/ttranslatev3';
 let msAuth = null; // { ig, key, token, expiresAt }
 
-async function msGetAuth() {
+async function msGetAuth(signal) {
   if (msAuth && msAuth.expiresAt > Date.now()) return msAuth;
 
-  const resp = await fetch(MS_PAGE, { credentials: 'omit' });
+  const resp = await fetch(MS_PAGE, { credentials: 'omit', signal });
   if (!resp.ok) throw new Error(`Microsoft: HTTP ${resp.status}`);
   const html = await resp.text();
 
@@ -410,7 +421,10 @@ async function msGetAuth() {
 
   // 第三个数是有效期毫秒。提前 5 分钟作废，别让整页翻译卡在过期边界上。
   const ttl = Math.max(Number(abuse[3]) - 300000, 60000);
-  msAuth = { ig, key: abuse[1], token: abuse[2], expiresAt: Date.now() + ttl };
+  // Match the API host to Bing's final page URL after mainland redirects.
+  const host = resp.url ? new URL(resp.url).hostname : 'www.bing.com';
+  const endpoint = host === 'cn.bing.com' ? 'https://cn.bing.com/ttranslatev3' : MS_API;
+  msAuth = { ig, key: abuse[1], token: abuse[2], expiresAt: Date.now() + ttl, endpoint };
   return msAuth;
 }
 
@@ -436,19 +450,19 @@ function msChunk(text, limit = MS_MAX_CHARS) {
   return parts;
 }
 
-async function translateMicrosoft(text, targetLang, sourceLang = 'auto') {
+async function translateMicrosoft(text, targetLang, sourceLang = 'auto', signal) {
   const chunks = msChunk(text);
-  if (chunks.length === 1) return msTranslateOne(text, targetLang, sourceLang);
+  if (chunks.length === 1) return msTranslateOne(text, targetLang, sourceLang, false, signal);
 
   // 顺序发而不是并发：同一段落的几块共用一个 token，也不想为一段正文
   // 把请求量翻几倍。
   const out = [];
-  for (const chunk of chunks) out.push(await msTranslateOne(chunk, targetLang, sourceLang));
+  for (const chunk of chunks) out.push(await msTranslateOne(chunk, targetLang, sourceLang, false, signal));
   return out.join('');
 }
 
-async function msTranslateOne(text, targetLang, sourceLang = 'auto', retried = false) {
-  const auth = await msGetAuth();
+async function msTranslateOne(text, targetLang, sourceLang = 'auto', retried = false, signal) {
+  const auth = await msGetAuth(signal);
   const form = [
     ['fromLang', sourceLang === 'auto' ? 'auto-detect' : toMsLang(sourceLang)],
     ['to', toMsLang(targetLang)],
@@ -457,9 +471,10 @@ async function msTranslateOne(text, targetLang, sourceLang = 'auto', retried = f
     ['key', auth.key],
   ].map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
 
-  const resp = await fetch(`${MS_API}?isVertical=1&IG=${auth.ig}&IID=translator.5023`, {
+  const resp = await fetch(`${auth.endpoint}?isVertical=1&IG=${auth.ig}&IID=translator.5023`, {
     method: 'POST',
     credentials: 'omit',
+    signal,
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: form,
   });
@@ -468,7 +483,7 @@ async function msTranslateOne(text, targetLang, sourceLang = 'auto', retried = f
   // 抛出去让 translateFree 换引擎，不在这里反复重试。
   if (resp.status === 401 && !retried) {
     msAuth = null;
-    return msTranslateOne(text, targetLang, sourceLang, true);
+    return msTranslateOne(text, targetLang, sourceLang, true, signal);
   }
   if (!resp.ok) throw new Error(`Microsoft: HTTP ${resp.status}`);
 
@@ -491,7 +506,7 @@ function toMsLang(code) {
 
 // ===== MyMemory（免费，500词/次，无需Key）=====
 
-async function translateMyMemory(text, targetLang, sourceLang = 'auto') {
+async function translateMyMemory(text, targetLang, sourceLang = 'auto', signal) {
   const sl = sourceLang === 'auto' ? 'en' : sourceLang;
   const chunk = text.substring(0, 500);
 
@@ -499,7 +514,7 @@ async function translateMyMemory(text, targetLang, sourceLang = 'auto') {
   url.searchParams.set('q', chunk);
   url.searchParams.set('langpair', `${sl}|${targetLang}`);
 
-  const resp = await fetch(url.toString());
+  const resp = await fetch(url.toString(), { signal });
   if (!resp.ok) throw new Error(`MyMemory: HTTP ${resp.status}`);
 
   const data = await resp.json();
@@ -553,11 +568,11 @@ function toDeepLLang(lang) {
 
 // ===== OpenAI（BYOK，gpt-4o-mini成本极低）=====
 
-async function translateOpenAI(text, targetLang, sourceLang, apiKey) {
+async function translateOpenAI(text, targetLang, sourceLang, apiKey, model) {
   if (!apiKey) throw new Error(T('errNeedOpenAIKey'));
   return callOpenAICompat(
     'https://api.openai.com/v1/chat/completions',
-    'gpt-4o-mini',
+    model || 'gpt-4o-mini',
     apiKey,
     text,
     targetLang
@@ -566,11 +581,11 @@ async function translateOpenAI(text, targetLang, sourceLang, apiKey) {
 
 // ===== DeepSeek（BYOK，比OpenAI便宜90%）=====
 
-async function translateDeepSeek(text, targetLang, sourceLang, apiKey) {
+async function translateDeepSeek(text, targetLang, sourceLang, apiKey, model) {
   if (!apiKey) throw new Error(T('errNeedDeepSeekKey'));
   return callOpenAICompat(
     'https://api.deepseek.com/v1/chat/completions',
-    'deepseek-chat',
+    model || 'deepseek-flash',
     apiKey,
     text,
     targetLang
@@ -600,8 +615,10 @@ async function callOpenAICompat(endpoint, model, apiKey, text, targetLang) {
         },
         { role: 'user', content: text }
       ],
-      temperature: 0.1,
-      max_tokens: 2048
+      ...(/^gpt-5|^o[0-9]/i.test(model)
+        ? { max_completion_tokens: 4096 }
+        : { temperature: 0.1, max_tokens: 2048 }),
+      ...(endpoint.startsWith('https://api.deepseek.com/') ? { thinking: { type: 'disabled' } } : {})
     })
   });
 

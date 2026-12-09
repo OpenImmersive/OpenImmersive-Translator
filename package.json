@@ -1,6 +1,6 @@
 {
   "name": "open-immersive-translate",
-  "version": "1.4.0",
+  "version": "1.19.7",
   "private": true,
   "scripts": {
     "test": "jest --forceExit",

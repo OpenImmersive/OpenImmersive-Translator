@@ -1,29 +1,348 @@
 {
-  "optFeatureCounts": {"message": "Делиться с OpenImmersive числом использований функций перевода (без URL, имён файлов и текста)"},
+  "optFeatureCounts": {
+    "message": "Делиться с OpenImmersive числом использований функций перевода (без URL, имён файлов и текста)"
+  },
   "extStoreName": {
-    "message": "Расширение-переводчик - двуязычный перевод страниц | OpenImmersive"
+    "message": "Open Immersive Translate: ИИ-переводчик веб и PDF | Открытый код, приватно"
   },
   "extDescShort": {
-    "message": "Расширение-переводчик для двуязычного чтения: оригинал и перевод под каждым абзацем. Бесплатно без аккаунта или свой API-ключ."
+    "message": "Двуязычный переводчик: открытый код, приватность, сайты, субтитры. Microsoft/Google бесплатно, ИИ или ключ. PDF: openimmersive.ai"
   },
-  "errFastQuota": {"message": "Лимит Fast на этот месяц исчерпан. Повторите попытку в следующем месяце."},
-  "acctFastPlus": {"message": "Тариф Plus · 10 млн символов Fast в месяц"},
+  "errFastQuota": {
+    "message": "Лимит Fast на этот месяц исчерпан. Повторите попытку в следующем месяце."
+  },
+  "acctFastPlus": {
+    "message": "Тариф Plus · 10 млн символов Fast в месяц"
+  },
   "errOutOfCredits": {
     "message": "Недостаточно кредитов для Standard или Premium. Чтобы продолжить, купите кредиты или оформите подписку. Можно также использовать бесплатный перевод Google."
   },
   "acctBuyCredits": {
     "message": "Купить кредиты"
   },
-  "acctUseGoogle": {
-    "message": "Переводить через Google бесплатно"
+  "acctUseFree": {
+    "message": "Использовать Fast"
   },
   "comparePagePrompt": {
     "message": "Переведите эту страницу заново с ИИ Standard и сравните результат. Примерно $COST$ кр.",
     "placeholders": {
-      "cost": { "content": "$1" }
+      "cost": {
+        "content": "$1"
+      }
     }
   },
   "comparePageAction": {
     "message": "Сравнить со Standard"
+  },
+  "popupFastFree": {
+    "message": "Бесплатно"
+  },
+  "optAutoLanguages": {
+    "message": "Языки для автоматического перевода"
+  },
+  "optModelName": {
+    "message": "Имя модели"
+  },
+  "optEngineFree": {
+    "message": "Fast"
+  },
+  "optEngineKeyGroup": {
+    "message": "Свой ключ API"
+  },
+  "popupChooseProvider": {
+    "message": "Выберите сервис"
+  },
+  "optEngineStandard": {
+    "message": "Standard — ИИ-перевод с учётом контекста"
+  },
+  "optEnginePremium": {
+    "message": "Premium — ИИ-перевод для сложных задач"
+  },
+  "optEngineMicrosoft": {
+    "message": "Microsoft Translator"
+  },
+  "optEngineGoogle": {
+    "message": "Google Translate"
+  },
+  "optEngineMyMemory": {
+    "message": "MyMemory"
+  },
+  "optEngineDeepL": {
+    "message": "DeepL"
+  },
+  "optEngineDeepSeek": {
+    "message": "DeepSeek"
+  },
+  "optEngineHint": {
+    "message": "Fast бесплатен и работает без входа. По умолчанию используется Microsoft, при сбое — Google, затем MyMemory. Браузер подключается напрямую к сервисам. Standard и Premium расходуют кредиты аккаунта."
+  },
+  "optAccountHint": {
+    "message": "Fast бесплатен и работает без входа. По умолчанию используется Microsoft, при сбое — Google, затем MyMemory. Браузер подключается напрямую к сервисам. Standard и Premium расходуют кредиты аккаунта."
+  },
+  "welcomeEngines": {
+    "message": "Fast бесплатен и работает без входа. По умолчанию используется Microsoft, при сбое — Google, затем MyMemory. Браузер подключается напрямую к сервисам. Standard и Premium расходуют кредиты аккаунта."
+  },
+  "acctDismiss": {
+    "message": "Закрывать"
+  },
+  "acctLogIn": {
+    "message": "Авторизоваться"
+  },
+  "extName": {
+    "message": "OpenImmersive Translator"
+  },
+  "optReplace": {
+    "message": "Только перевод"
+  },
+  "optShow": {
+    "message": "Показывать"
+  },
+  "popupAccountCredits": {
+    "message": "$COUNT$ кредитов",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupAllLanguages": {
+    "message": "Все $COUNT$ язык…",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupAlwaysSite": {
+    "message": "Всегда переводите этот сайт"
+  },
+  "popupHover": {
+    "message": "Наведите курсор на перевод (удерживайте Alt над абзацем)"
+  },
+  "popupMoreSettings": {
+    "message": "Настройки"
+  },
+  "popupPdfLink": {
+    "message": "📄 Перевести PDF-файл (с сохранением макета) →"
+  },
+  "popupSignupAI": {
+    "message": "Войдите, чтобы использовать Standard и Premium"
+  },
+  "popupSignupCredits": {
+    "message": "🎉 Зарегистрируйтесь бесплатно и получите $COUNT$ кредитов AI.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupSwitched": {
+    "message": "Перешел на $1."
+  },
+  "popupTranslatePage": {
+    "message": "Перевести эту страницу"
+  },
+  "popupTryStandard": {
+    "message": "Выполнен вход с $COUNT$ кредитом. Перевести эту страницу с помощью Standard?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAI": {
+    "message": "ИИ · использует кредиты"
+  },
+  "uiBrowser": {
+    "message": "Предварительно выбранный в вашем браузере."
+  },
+  "uiChange": {
+    "message": "Измените его в любое время во всплывающем окне."
+  },
+  "uiClick": {
+    "message": "Нажмите"
+  },
+  "uiContext": {
+    "message": "Контекстно-зависимый перевод ИИ"
+  },
+  "uiDefault": {
+    "message": "По умолчанию"
+  },
+  "uiDevice": {
+    "message": "Сохранено только на этом устройстве"
+  },
+  "uiDirect": {
+    "message": "Fast идет прямо"
+  },
+  "uiFast": {
+    "message": "Fast · бесплатно, без входа в систему"
+  },
+  "uiFile": {
+    "message": "Перевести файл →"
+  },
+  "uiFree": {
+    "message": "Бесплатно"
+  },
+  "uiKeep": {
+    "message": "Держите Fast"
+  },
+  "uiKey": {
+    "message": "Свой API-ключ"
+  },
+  "uiLang": {
+    "message": "Выберите свой язык"
+  },
+  "uiLater": {
+    "message": "Не сейчас"
+  },
+  "uiLicense": {
+    "message": "AGPL-3.0 на GitHub"
+  },
+  "uiLocal": {
+    "message": "Ключи остаются на месте"
+  },
+  "uiModes": {
+    "message": "Рядом или только перевод"
+  },
+  "uiOffer": {
+    "message": "Использовать Standard для перевода этой страницы?"
+  },
+  "uiOffice": {
+    "message": "Офисные файлы"
+  },
+  "uiOnSite": {
+    "message": "На openimmersive.ai"
+  },
+  "uiOneClick": {
+    "message": "↑ один клик, чтобы перевести любую страницу"
+  },
+  "uiOpen": {
+    "message": "Открытый исходный код"
+  },
+  "uiOpenPage": {
+    "message": "Открыть страницу →"
+  },
+  "uiPdf": {
+    "message": "PDF, макет сохранен"
+  },
+  "uiPdfLink": {
+    "message": "Перевести PDF →"
+  },
+  "uiPin": {
+    "message": "Закрепить на панели инструментов"
+  },
+  "uiProfessional": {
+    "message": "Для требовательного профессионального текста"
+  },
+  "uiServers": {
+    "message": "Не через наши серверы"
+  },
+  "uiService": {
+    "message": "Услуга"
+  },
+  "uiSettings": {
+    "message": "Открыть настройки →"
+  },
+  "uiSide": {
+    "message": "Бок о бок"
+  },
+  "uiSign": {
+    "message": "Зарегистрируйтесь бесплатно"
+  },
+  "uiSiteFree": {
+    "message": "Бесплатно на сайте"
+  },
+  "uiStandard": {
+    "message": "Используйте Standard"
+  },
+  "uiStep1": {
+    "message": "Шаг 1"
+  },
+  "uiStep2": {
+    "message": "Шаг 2"
+  },
+  "uiStep3": {
+    "message": "Шаг 3"
+  },
+  "uiSubtitle": {
+    "message": "Субтитры и текстовые файлы"
+  },
+  "uiThen": {
+    "message": "затем"
+  },
+  "uiTry": {
+    "message": "Попробуйте это"
+  },
+  "uiWeb": {
+    "message": "Любая веб-страница"
+  },
+  "welcomeHover": {
+    "message": "Наведите курсор на перевод"
+  },
+  "welcomeHoverBody": {
+    "message": "Удерживайте Alt над абзацем, чтобы перевести его."
+  },
+  "welcomeLead": {
+    "message": "Три быстрых шага."
+  },
+  "welcomePDF": {
+    "message": "Перевести PDF-файл"
+  },
+  "welcomePin": {
+    "message": "1. Закрепите это"
+  },
+  "welcomePinBody": {
+    "message": "Закрепите расширение на панели инструментов браузера."
+  },
+  "welcomeSelect": {
+    "message": "Подборочный перевод"
+  },
+  "welcomeSelectBody": {
+    "message": "Выделите текст, чтобы перевести отрывок."
+  },
+  "welcomeSignup": {
+    "message": "Зарегистрироваться"
+  },
+  "welcomeSignupAI": {
+    "message": "Standard и Premium расходуют кредиты вашего аккаунта openimmersive.ai."
+  },
+  "welcomeTitle": {
+    "message": "Добро пожаловать в OpenImmersive Translator"
+  },
+  "welcomeTranslate": {
+    "message": "Переводить"
+  },
+  "welcomeTry": {
+    "message": "2. Попробуйте"
+  },
+  "welcomeTryTitle": {
+    "message": "Вы готовы. Попробуйте прямо здесь."
+  },
+  "welcomeUse": {
+    "message": "3. Перевести страницу"
+  },
+  "welcomeUseBody": {
+    "message": "Откройте веб-страницу и нажмите Alt+T, чтобы увидеть ее перевод."
+  },
+  "cardLogin": {
+    "message": "Для Standard и Premium нужны ИИ-кредиты"
+  },
+  "cardEmpty": {
+    "message": "Кредиты ИИ закончились"
+  },
+  "cardBuyBody": {
+    "message": "Купите кредиты, чтобы продолжить пользоваться Standard и Premium. Fast остаётся бесплатным."
+  },
+  "cardLimit": {
+    "message": "Вы достигли месячного лимита ИИ"
+  },
+  "cardFast": {
+    "message": "Перейти на Fast"
+  },
+  "optSignIn": {
+    "message": "Войти / Регистрация"
+  },
+  "optAcctSignedOut": {
+    "message": "Вы не вошли в аккаунт. Регистрация бесплатна. Нажмите «Войти / Зарегистрироваться», завершите процедуру на сайте, вернитесь и обновите страницу."
   }
 }

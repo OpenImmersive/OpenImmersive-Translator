@@ -25,6 +25,7 @@
     }
     .container { max-width: 680px; margin: 0 auto; padding: 0 20px; }
     .page-header .container { display: flex; align-items: center; gap: 12px; }
+    .brand-link { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
     .page-header img { width: 34px; height: 34px; border-radius: 7px; }
     .page-header h1 { font-size: 20px; font-weight: 700; }
     .page-header p { font-size: 12px; color: #607084; }
@@ -124,11 +125,13 @@
 <body>
   <div class="page-header">
     <div class="container">
-      <img src="icons/icon-48.png" alt="" />
-      <div>
-        <h1 data-i18n="optHeading">OpenImmersive Translator settings</h1>
-        <p data-i18n="optTagline">Open source · privacy first · bilingual</p>
-      </div>
+      <a class="brand-link" data-site-logo="options" href="https://openimmersive.ai/" target="_blank" rel="noopener noreferrer">
+        <img src="icons/icon-48.png" alt="" />
+        <div>
+          <h1 data-i18n="optHeading">OpenImmersive Translator settings</h1>
+          <p data-i18n="optTagline">Open source · privacy first · bilingual</p>
+        </div>
+      </a>
     </div>
   </div>
 
@@ -146,10 +149,10 @@
             <button type="button" id="btnOiRefresh" class="btn-show" data-i18n="optRefresh">Refresh status</button>
           </div>
           <div id="oiAcctNext" style="display:none;margin-top:10px">
-            <div class="hint" style="margin-top:0;font-size:12px;color:#192738" data-i18n="optAcctNextStep">Your balance is only spent by the AI tiers. The engine is still the free Google tier — switch to Standard to start using it.</div>
+            <div class="hint" style="margin-top:0;font-size:12px;color:#192738" data-i18n="optAcctNextStep">Choose Standard or Premium to use your credits.</div>
             <button type="button" id="btnOiUseStandard" class="btn-show" style="margin-top:6px" data-i18n="optUseStandard">Switch to Standard</button>
           </div>
-          <p class="hint" id="oiAcctHint" data-i18n="optAccountHint">Standard and Premium spend credits from your OpenImmersive account; the free Google tier needs no account. The extension never stores your password.</p>
+          <p class="hint" id="oiAcctHint" data-i18n="optAccountHint">Standard and Premium spend credits from your OpenImmersive account; Fast needs no account. The extension never stores your password.</p>
         </div>
       </div>
     </div>
@@ -210,6 +213,15 @@
           </div>
         </div>
 
+        <label class="toggle-row">
+          <span class="t-label" data-i18n="popupFloatBall">Floating button on the page</span>
+          <span class="switch"><input type="checkbox" id="swFloatBall" /><span class="slider"></span></span>
+        </label>
+        <label class="toggle-row">
+          <span class="t-label" data-i18n="optAutoLanguages">Languages to always translate</span>
+          <select id="autoTranslateLangs" multiple size="5"></select>
+        </label>
+
         <p class="hint" style="margin-top:14px" data-i18n-html="optShortcutsHint"></p>
       </div>
     </div>
@@ -222,21 +234,19 @@
         <div class="sub-block">
           <div class="sub-title" data-i18n="optEngine">Translation engine</div>
           <select id="defEngine">
-            <optgroup data-i18n-label="optEngineFree" label="免费引擎（无需 API Key）">
-              <option value="google" data-i18n="optEngineGoogle">Google Translate ⭐ recommended (default)</option>
-              <option value="microsoft" data-i18n="optEngineMicrosoft">Microsoft Translator (no key)</option>
-              <option value="mymemory" data-i18n="optEngineMyMemory">MyMemory (backup)</option>
-              <option value="libretranslate" data-i18n="optEngineLibre">LibreTranslate (open source, needs an instance URL)</option>
+            <optgroup data-i18n-label="optEngineFree" label="Fast">
+              <option value="microsoft" data-i18n="optEngineMicrosoft">Microsoft Translator</option>
+              <option value="google" data-i18n="optEngineGoogle">Google Translate</option>
+              <option value="mymemory" data-i18n="optEngineMyMemory">MyMemory</option>
             </optgroup>
-            <optgroup data-i18n-label="optEngineAiGroup" label="AI 档（用官网账号额度，无需自备 Key）">
-              <option value="oi-standard" data-i18n="optEngineStandard">Standard — context-aware AI translation</option>
-              <option value="oi-premium" data-i18n="optEnginePremium">Premium — top model, professional work</option>
+            <option value="oi-standard" data-i18n="optEngineStandard">Standard — context-aware AI translation</option>
+            <option value="oi-premium" data-i18n="optEnginePremium">Premium — AI translation for demanding work</option>
+            <optgroup data-i18n-label="optEngineKeyGroup" label="Custom API key">
+              <option value="deepl">DeepL</option>
+              <option value="deepseek">DeepSeek</option>
+              <option value="openai">OpenAI</option>
             </optgroup>
-            <optgroup data-i18n-label="optEngineKeyGroup" label="高质量引擎（自带 API Key）">
-              <option value="deepl" data-i18n="optEngineDeepL">DeepL (highest quality, 500K characters/month free)</option>
-              <option value="deepseek" data-i18n="optEngineDeepSeek">DeepSeek (AI translation, very low cost)</option>
-              <option value="openai">OpenAI GPT-4o-mini</option>
-            </optgroup>
+            <option value="libretranslate" data-i18n="optEngineLibre">LibreTranslate (instance URL)</option>
           </select>
           <p class="hint" data-i18n-html="optEngineHint"></p>
         </div>
@@ -256,6 +266,9 @@
             <input type="password" id="keyDeepSeek" placeholder="sk-..." />
             <button class="btn-show" data-i18n="optShow" data-target="keyDeepSeek">Show</button>
           </div>
+          <label for="deepseekModel" data-i18n="optModelName">Model name</label>
+          <input type="text" id="deepseekModel" list="deepseekModels" placeholder="deepseek-flash" maxlength="160" />
+          <datalist id="deepseekModels"><option value="deepseek-flash"></option><option value="deepseek-v4-pro"></option></datalist>
           <p class="hint" data-i18n-html="optDeepSeekHint"></p>
         </div>
 
@@ -265,6 +278,9 @@
             <input type="password" id="keyOpenAI" placeholder="sk-..." />
             <button class="btn-show" data-i18n="optShow" data-target="keyOpenAI">Show</button>
           </div>
+          <label for="openaiModel" data-i18n="optModelName">Model name</label>
+          <input type="text" id="openaiModel" list="openaiModels" placeholder="gpt-4o-mini" maxlength="160" />
+          <datalist id="openaiModels"><option value="gpt-4o-mini"></option><option value="gpt-4o"></option></datalist>
           <p class="hint" data-i18n-html="optOpenAIHint"></p>
         </div>
 
@@ -344,5 +360,6 @@
   <script src="sensitive-mask.js"></script>
   <script src="file-translate.js"></script>
   <script src="options.js"></script>
+<p data-i18n-html="popupShortcuts"></p>
 </body>
 </html>

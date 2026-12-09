@@ -1,102 +1,131 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title data-i18n-doc="welcomeTitle">Welcome to OpenImmersive Translator</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, '微软雅黑', sans-serif;
-      color: #192738; background: #fbfcfe; min-height: 100vh;
-      display: flex; align-items: center; justify-content: center; padding: 32px 20px;
-    }
-    :focus-visible { outline: 3px solid #2869b7; outline-offset: 3px; }
-    .wrap { width: 100%; max-width: 620px; }
-    .hero { text-align: center; margin-bottom: 28px; }
-    .hero img { width: 56px; height: 56px; border-radius: 12px; }
-    .hero h1 { font-size: 24px; margin-top: 14px; }
-    .hero p { color: #607084; font-size: 14px; margin-top: 8px; }
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Welcome to OpenImmersive Translator</title>
+<style>
+:root{--b:#2869b7;--bd:#dfe6ef;--t:#1b2a3a;--m:#607084}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#eaf2fc,#fff 420px);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--t)}
+.w{max-width:980px;margin:0 auto;padding:40px 24px 60px}
+.top{display:flex;align-items:center;gap:10px}.logo{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#6aa3e8,#f2a65a)}
+h1{font-size:30px;margin:26px 0 6px}.lede{color:#3d4b5c;margin:0 0 22px}
+.try{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;background:#fff;border:1px solid var(--bd);border-radius:16px;padding:20px;box-shadow:0 8px 28px rgba(30,60,100,.07)}
+.step{font-size:12px;font-weight:700;color:var(--b);letter-spacing:.04em}
+.demo p{margin:8px 0}.demo .tr{color:#2b5f9e;border-left:3px solid #b9d3f2;padding-left:10px;font-size:14px}
+.kbd{font:12px ui-monospace,monospace;border:1px solid var(--bd);border-bottom-width:2px;padding:1px 6px;border-radius:5px;background:#f7f9fc}
+.btn{display:inline-block;background:var(--b);color:#fff;border-radius:10px;padding:9px 16px;font-weight:700;font-size:14px}
+.ghost{display:inline-block;border:1px solid var(--bd);border-radius:10px;padding:8px 14px;font-size:14px;color:var(--b)}
+.side h3{margin:4px 0 8px;font-size:16px}.side ul{margin:0;padding-left:18px;color:#3d4b5c;font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:18px}
+.card h3{margin:2px 0 6px;font-size:16px}.card p{margin:0 0 12px;color:#3d4b5c;font-size:14px}
+.pin{display:flex;gap:12px;align-items:center}.pin .ill{width:120px;height:64px;border-radius:10px;background:#f2f6fb;border:1px dashed #b9cbe2;display:grid;place-items:center;font-size:12px;color:var(--m)}
+.trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.trust span{font-size:12px;background:#f2f6fb;border-radius:999px;padding:4px 10px;color:#3d4b5c}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.f{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px}.f .ic{height:70px;border-radius:10px;background:#eef4fb;margin-bottom:10px;display:grid;place-items:center;color:var(--m);font-size:12px}
+.f b{display:block;font-size:14px}.f span{font-size:12.5px;color:var(--m)}.f a{display:inline-block;margin-top:8px;font-size:13px;color:var(--b)}
+.note{margin-top:26px;font-size:13px;color:#3d4b5c;background:#fffbe9;border:1px solid #f2e3a6;border-radius:12px;padding:12px 14px}
+.foot{margin-top:22px;font-size:12.5px;color:var(--m);text-align:center}
+.steps{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:stretch;margin-top:6px}
+.sc{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(30,60,100,.06)}
+.sc h3{margin:4px 0 8px;font-size:16px}.sc p{margin:0 0 10px;font-size:13.5px;color:#3d4b5c}
+.sc .src{color:var(--t)}.sc .tr{color:#2b5f9e;border-left:3px solid #b9d3f2;padding-left:8px}
+.arr{display:grid;place-items:center;font-size:24px;color:#8fb0d8}
+.ill{height:54px;border-radius:10px;background:#f2f6fb;border:1px dashed #b9cbe2;display:grid;place-items:center;font-size:13px;color:var(--m);margin-bottom:8px}
+.kbd2{font:11px ui-monospace,monospace;background:rgba(255,255,255,.22);padding:1px 5px;border-radius:4px;margin-left:4px;font-weight:400}
+.tips{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:13px;color:#3d4b5c}
+.trust{justify-content:center;margin-top:12px}
+.tb{position:relative;height:118px;border-radius:10px;background:#f2f6fb;border:1px solid #dbe5f1;padding:8px;margin-bottom:10px;display:flex;gap:6px;align-items:flex-start}
+.tb .url{flex:1;height:22px;border-radius:999px;background:#fff;border:1px solid #dbe5f1}
+.tic{width:24px;height:22px;display:grid;place-items:center;font-size:13px;position:relative;border-radius:6px}
+.hl{outline:2px solid #2869b7;background:#fff}.hl i{position:absolute;top:-9px;right:-9px;width:16px;height:16px;border-radius:50%;background:#2869b7;color:#fff;font:700 10px/16px sans-serif;text-align:center;font-style:normal}
+.dd{position:absolute;right:30px;top:36px;width:200px;background:#fff;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.15);padding:6px 8px;font-size:12px}
+.ddh{font-weight:700;margin-bottom:4px}.ddr{display:flex;align-items:center;gap:6px}.ddr .mini{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#6aa3e8,#f2a65a)}
+.pinb{margin-left:auto;position:relative;width:22px;height:20px;display:grid;place-items:center;border-radius:5px}
+.after{margin-top:12px;border:1px dashed #b9cbe2;border-radius:10px;padding:8px 10px;background:#f8fbff}.al{font-size:11.5px;color:var(--m);margin-bottom:4px}
+.bt{display:flex;gap:6px;margin:0 0 8px}.bt span{font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--bd);color:var(--m)}.bt .on{background:#eef5ff;color:var(--b);border-color:#cfe0f5}
+.bn{font-size:12px!important;color:var(--m)!important}
+.flow{display:flex;align-items:center;gap:6px;margin:4px 0 12px}.fa{color:#8fb0d8;font-size:18px}
+.chipx{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border:1px solid var(--bd);border-radius:12px;background:#f7faff;font-size:11.5px;color:#3d4b5c}
+.chipx.done{border-color:#cfe0f5;background:#eef5ff;color:var(--b);font-weight:600}
+.mini2{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#6aa3e8,#f2a65a)}
+.howto{display:flex;align-items:center;gap:8px;font-size:15px!important;color:var(--t)!important;margin:6px 0 12px!important}
+.ik{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--bd);border-radius:8px;background:#fff}.ik.sm{width:24px;height:24px}
+.strip{display:flex;align-items:center;gap:6px;padding:8px;border-radius:10px;background:#f2f6fb;border:1px solid #dbe5f1}
+.strip .bar{flex:1;height:20px;border-radius:999px;background:#fff;border:1px solid #dbe5f1}
+.strip .ours{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#6aa3e8,#f2a65a);outline:2px solid #2869b7;outline-offset:2px}
+.cap{font-size:12px;color:var(--m);text-align:right;margin-top:4px;padding-right:30px}
+.lsel{display:flex;justify-content:space-between;border:1px solid var(--bd);border-radius:9px;padding:8px 10px;margin:0 0 12px;font-weight:600}.lsel span{color:var(--m)}
+.steps{grid-template-columns:1fr 34px 1fr 34px 1fr}
+.banner{margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff8ea;border:1px solid #f2e0b8;border-radius:14px;padding:12px 16px;font-size:14px}
+.banner .btn{margin-left:auto}
+.ghosttr{opacity:.55;border-left-style:dashed!important}.ghosttr span{display:block;font-size:11px;color:var(--m)}
+.hint2{font-size:12.5px!important;color:var(--m)!important}
+.sc{display:flex;flex-direction:column}.sc .btn{align-self:flex-start;margin-top:auto}
+.il{height:92px;padding:10px;place-items:stretch;display:block;position:relative;overflow:hidden}
+.win{background:#fff;border-radius:7px;height:100%;width:100%;box-sizing:border-box;padding:6px 8px;box-shadow:0 1px 3px rgba(0,0,0,.08)}.wb{display:flex;gap:3px;margin-bottom:6px}.wb i{width:6px;height:6px;border-radius:50%;background:#d5dde8}
+.ln{height:6px;border-radius:3px;background:#cfd8e3;margin:4px 0}.ln.tr{background:#9cc0ec}.ln.dk{background:#8c9bb0;height:7px}
+.w90{width:90%}.w80{width:80%}.w70{width:70%}.w60{width:60%}
+.pg{background:#fff;border-radius:5px;height:100%;width:62%;margin:0 auto;padding:7px;box-shadow:0 1px 3px rgba(0,0,0,.08)}.cols{display:grid;grid-template-columns:1fr 34%;gap:5px}.fig{background:#e6eef8;border-radius:3px;margin-top:4px}
+.badge{position:absolute;right:16px;bottom:10px;background:#2869b7;color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px}
+.sub{background:#1e2633;border-radius:7px;height:100%;padding:6px 9px;font-size:9.5px;line-height:1.35;color:#e8edf4;overflow:hidden}.sub .tc{color:#7d8ba0;font-family:ui-monospace,monospace;font-size:8.5px}.sub .tr{color:#9cc0ec}
+.files{display:flex;gap:10px;justify-content:center;align-items:center;height:100%}.files span{width:40px;height:50px;border-radius:6px;color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.tb3{display:flex;justify-content:center;gap:0;margin-top:26px}
+.tbx{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:0 34px;border-left:1px solid var(--bd)}.tbx:first-child{border-left:0}
+.tbx .ti{width:32px;height:32px;border-radius:50%;background:#eef5ff;color:var(--b);display:grid;place-items:center;font-weight:700;font-size:13px;margin-bottom:4px}
+.tbx b{font-size:13.5px}.tbx .d{font-size:12px;color:var(--m)}
+.il{height:118px!important}
+.win{padding:6px 9px!important;font-size:9px;line-height:1.3}.url2{margin-left:6px;font-size:8px;color:#9aa6b6;background:#f2f5f9;border-radius:999px;padding:0 6px}
+.win .h{font-weight:700;font-size:10.5px;margin:2px 0 3px;color:#1b2a3a}.win .p1{color:#3d4b5c}.win .p2{color:#2869b7;margin-bottom:2px}
+.pdf2{display:flex;align-items:center;gap:6px;height:100%;justify-content:center}.parr{color:#8fb0d8;font-size:16px}
+.pp{width:42%;height:100%;background:#fff;border-radius:5px;padding:6px;box-shadow:0 1px 4px rgba(0,0,0,.1)}.pt{font-size:8.5px;font-weight:800;color:#1b2a3a;margin-bottom:3px}
+.pl{height:4px;border-radius:2px;background:#cfd8e3;margin:3px 0}.pl.s{width:70%}.pl.b{background:#9cc0ec}
+.pg2{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:4px}.bars{display:flex;align-items:flex-end;gap:2px;height:30px;background:#f2f6fb;border-radius:3px;padding:2px}.bars i{flex:1;background:#2869b7;opacity:.7;border-radius:1px}
+.sub{display:flex;flex-direction:column;justify-content:center;font-size:11px!important;line-height:1.45!important;text-align:center}
+.sub .tc{font-size:8.5px!important;margin-bottom:4px}
+.webil{padding:10px 12px!important}
+.win2{position:relative;height:100%;background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.1);overflow:hidden}
+.wb2{display:flex;gap:4px;padding:5px 7px;background:#f2f5f9;border-bottom:1px solid #e6ecf3}.wb2 i{width:6px;height:6px;border-radius:50%;background:#cdd6e2}
+.wc{padding:7px 10px}.wh{font-weight:800;font-size:11px;color:#1b2a3a;margin-bottom:4px}
+.we{font-size:10px;color:#3d4b5c;line-height:1.35}.wz{font-size:10px;color:#2869b7;line-height:1.35;border-left:2px solid #9cc0ec;padding-left:5px;margin:2px 0 6px}
+.wg{height:5px;border-radius:3px;background:#e3e9f1;margin:3px 0;width:88%}.wg.s{width:60%}
+.ball{position:absolute;right:6px;bottom:8px;width:20px;height:20px;border-radius:50%;background:#2869b7;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;box-shadow:0 2px 5px rgba(40,105,183,.4)}
+.shot{padding:0!important;overflow:hidden;position:relative}
+.wimg{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
+.pdfpair{position:relative;height:100%;width:100%;align-self:stretch;justify-self:stretch;background:#e9eff6}
+.pdfpair img{position:absolute;width:40%;border-radius:3px;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.pa{left:8%;top:10px;transform:rotate(-3deg)}.pb{right:8%;top:6px;transform:rotate(2deg)}
+.pab{white-space:nowrap;position:absolute;left:50%;bottom:6px;transform:translateX(-50%);background:#2869b7;color:#fff!important;font-size:10.5px!important;font-weight:700;padding:2px 8px;border-radius:999px}
+button,select{font:inherit;cursor:pointer}button{border:0}.feat a{text-decoration:none}[hidden]{display:none!important}@media(max-width:700px){.steps,.feat,.tb3{display:grid;grid-template-columns:1fr}.arr{display:none}.banner{flex-wrap:wrap}}</style></head><body><div class="w">
+<div class="top"><a href="https://openimmersive.ai/" target="_blank" rel="noopener"><img src="icons/icon-48.png" width="34" height="34" alt="OpenImmersive"></a><b>OpenImmersive Translator</b></div>
+<h1 data-i18n="welcomeTryTitle">You're set. Try it right here.</h1>
+<p class="lede" data-i18n="welcomeLead">Three quick steps.</p>
 
-    .steps { display: flex; flex-direction: column; gap: 14px; }
-    .step {
-      display: flex; gap: 16px; align-items: flex-start;
-      background: #fff; border: 1px solid #e3e9f0; border-radius: 14px; padding: 18px 20px;
-    }
-    .num {
-      flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%;
-      background: #2869b7; color: #fff; font-weight: 700; font-size: 15px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .step h3 { font-size: 15px; margin-bottom: 4px; }
-    .step p { font-size: 13px; color: #405166; line-height: 1.6; }
-    kbd {
-      display: inline-block; padding: 1px 6px; background: #f1f4f8; border: 1px solid #e3e9f0;
-      border-radius: 4px; font-size: 12px; font-family: monospace; color: #405166;
-    }
-    .tip {
-      margin-top: 22px; text-align: center; font-size: 13px; color: #405166;
-      background: #f4f8fd; border: 1px solid #d3e3f7; border-radius: 10px; padding: 14px 18px;
-    }
-    .cta { text-align: center; margin-top: 24px; }
-    .cta button {
-      background: #2869b7; color: #fff; border: none; border-radius: 8px;
-      padding: 12px 32px; font-size: 15px; font-weight: 600; cursor: pointer;
-    }
-    .cta button:hover { background: #24599c; }
-    .cta button:active { background: #1d4e89; }
-    .foot { text-align: center; margin-top: 20px; font-size: 11px; color: #607084; }
-    .foot a { color: #2869b7; text-decoration: none; }
-    .foot a:hover { color: #24599c; text-decoration: underline; }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="hero">
-      <img src="icons/icon-128.png" alt="" />
-      <h1>OpenImmersive Translator</h1>
-      <p data-i18n="welcomeLead">Installed. Three steps and you know the daily workflow — privacy first, nothing routed through a middle server.</p>
-    </div>
+<div class="steps">
+ <div class="sc"><div class="step" data-i18n="uiStep1">Step 1</div><h3 data-i18n="uiLang">Pick your language</h3>
+  <select class="lsel" id="targetLang" aria-label="Target language"></select>
+  <p data-i18n="uiBrowser">Pre-selected from your browser.</p><p class="hint2" data-i18n="uiChange">Change it anytime in the popup.</p></div>
+ <div class="arr">→</div>
+ <div class="sc"><div class="step" data-i18n="uiStep2">Step 2</div><h3 data-i18n="uiTry">Try it</h3>
+  <p id="sample" class="src" style="margin-bottom:6px">Side-by-side reading keeps the original in front of you.</p>
+  <p id="demoResult" role="status" class="tr" hidden></p>
+  <button id="try" class="btn"><span data-i18n="welcomeTranslate">Translate</span> <span class="kbd2">Alt+T</span></button></div>
+ <div class="arr">→</div>
+ <div class="sc"><div class="step" data-i18n="uiStep3">Step 3</div><h3 data-i18n="uiPin">Pin to toolbar</h3>
+  <p class="howto"><span data-i18n="uiClick">Click</span> <span class="ik"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1b2a3a" stroke-width="2"><path d="M10 3a2 2 0 0 1 4 0v2h4a1 1 0 0 1 1 1v4h-2a2 2 0 1 0 0 4h2v4a1 1 0 0 1-1 1h-4v-2a2 2 0 1 0-4 0v2H6a1 1 0 0 1-1-1v-4h2a2 2 0 1 0 0-4H5V6a1 1 0 0 1 1-1h4z"/></svg></span> <span data-i18n="uiThen">then</span> <span class="ik"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1b2a3a" stroke-width="2"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 14v7"/></svg></span></p>
+  <div class="strip"><span class="bar"></span><img class="ours" src="icons/icon-48.png" alt="OpenImmersive"><span class="ik sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1b2a3a" stroke-width="2"><path d="M10 3a2 2 0 0 1 4 0v2h4a1 1 0 0 1 1 1v4h-2a2 2 0 1 0 0 4h2v4a1 1 0 0 1-1 1h-4v-2a2 2 0 1 0-4 0v2H6a1 1 0 0 1-1-1v-4h2a2 2 0 1 0 0-4H5V6a1 1 0 0 1 1-1h4z"/></svg></span></div>
+  <div class="cap" data-i18n="uiOneClick">↑ one click to translate any page</div></div>
+ 
+ </div>
 
-    <div class="steps">
-      <div class="step">
-        <div class="num">1</div>
-        <div>
-          <h3 data-i18n="welcomeStep1">Bilingual whole page</h3>
-          <p data-i18n-html="welcomeStep1Body"></p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="num">2</div>
-        <div>
-          <h3 data-i18n="welcomeStep2">Translate one paragraph on hover</h3>
-          <p data-i18n-html="welcomeStep2Body"></p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="num">3</div>
-        <div>
-          <h3 data-i18n="welcomeStep3">Selection translation & writing in another language</h3>
-          <p data-i18n-html="welcomeStep3Body"></p>
-        </div>
-      </div>
-    </div>
+<div class="banner"><span id="welcomePromo" data-i18n="welcomeSignupAI"></span> <button id="signup" class="btn" data-i18n="uiSign">Sign up free</button> <button id="dismiss" class="ghost" data-i18n="uiLater">Not now</button></div>
 
-    <div class="tip">
-      <span data-i18n="welcomeTipPin">💡 Pin the extension to the toolbar (puzzle icon at the top right of the browser → pin) — it is much handier that way.</span><br />
-      <span data-i18n="welcomeEngines">Free engines by default, zero configuration. For higher quality, configure DeepL and others under More settings → Advanced.</span>
-    </div>
+<div class="feat">
+ <div class="f"><div class="ic il shot"><img src="welcome-assets/web.png" class="wimg"></div><b data-i18n="uiWeb">Any web page</b><span data-i18n="uiModes">Side by side or translation only</span><a href="https://en.wikipedia.org/wiki/Translation" target="_blank" rel="noopener" data-i18n="uiOpenPage">Open a page →</a></div>
+ <div class="f"><div class="ic il shot"><div class="pdfpair"><img src="welcome-assets/en-top.png" class="pa"><img src="welcome-assets/zh-top.png" class="pb"><span class="pab">EN → 中文</span></div></div><b data-i18n="uiPdf">PDF, layout kept</b><span data-i18n="uiOnSite">On openimmersive.ai</span><a href="https://openimmersive.ai/pdf" target="_blank" rel="noopener" data-i18n="uiPdfLink">Translate a PDF →</a></div>
+ <div class="f"><div class="ic il"><div class="sub"><div class="tc">00:12:04,500 → 00:12:07,000</div><div class="sl">The future is already here.</div><div class="sl tr">未来已来。</div></div></div><b data-i18n="uiSubtitle">Subtitle &amp; text files</b><span>.srt .ass .html .txt .md</span><a href="options.html" target="_blank" rel="noopener" data-i18n="uiSettings">Open settings →</a></div>
+ <div class="f"><div class="ic il"><div class="files"><span style="background:#2b579a">W</span><span style="background:#d24726">P</span><span style="background:#217346">X</span></div></div><b data-i18n="uiOffice">Office files</b><span data-i18n="uiSiteFree">Free on the website</span><a href="https://openimmersive.ai/translate/doc" target="_blank" rel="noopener" data-i18n="uiFile">Translate a file →</a></div>
+</div>
 
-    <div class="cta">
-      <button id="btnStart" data-i18n="welcomeStart">Get started</button>
-    </div>
-
-    <div class="foot">
-      <span data-i18n="welcomeFooter">Open source AGPL-3.0 ·</span> <a href="https://github.com/OpenImmersive/OpenImmersive-Translator" target="_blank" rel="noopener">GitHub</a> <span data-i18n="welcomeFooterPdf">· whole-PDF translation lives at</span> <a href="https://pdf.openimmersive.ai/" target="_blank" rel="noopener">pdf.openimmersive.ai</a>
-    </div>
-  </div>
-
-  <script src="i18n.js"></script>
-  <script src="welcome.js"></script>
-</body>
-</html>
+<div class="tb3">
+ <div class="tbx"><span class="ti">⟨/⟩</span><b data-i18n="uiOpen">Open source</b><span class="d" data-i18n="uiLicense">AGPL-3.0 on GitHub</span></div>
+ <div class="tbx"><span class="ti">⇢</span><b data-i18n="uiDirect">Fast goes direct</b><span class="d" data-i18n="uiServers">Not through our servers</span></div>
+ <div class="tbx"><span class="ti">🔒</span><b data-i18n="uiLocal">Keys stay local</b><span class="d" data-i18n="uiDevice">Saved on this device only</span></div>
+</div><div class="foot"><span data-i18n="uiOpen">Open source</span> · AGPL-3.0 · GitHub · hello@openimmersive.ai</div>
+</div><script src="languages.js"></script><script src="i18n.js"></script><script src="welcome.js"></script></body></html>

@@ -29,8 +29,9 @@
   const state = {
     isTranslated: false,
     isTranslating: false,
-    engine: 'google',
+    engine: 'microsoft',
     targetLang: 'zh-CN',
+    sourceLang: 'auto',
     displayMode: 'bilingual', // 'bilingual' 双语对照 | 'replace' 仅显示译文
     translatedCount: 0,
     totalCount: 0,
@@ -125,6 +126,8 @@
   api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (msg.type === 'getStatus') {
       sendResponse({
+        detectedLang: detectPageLang(),
+        fallbackEngine: state.fallbackEngine,
         isTranslated: state.isTranslated,
         isTranslating: state.isTranslating,
         translatedCount: state.translatedCount,
@@ -136,17 +139,18 @@
       return false;
     }
 
-    if (msg.type === 'translatePage') {
+    if (msg.type === 'translatePage' || msg.type === 'resumeWithFast') {
       state.engine = msg.engine || state.engine;
       state.targetLang = msg.targetLang || state.targetLang;
 
-      if (active()) {
+      if (active() && msg.type !== 'resumeWithFast') {
         removeTranslations();
         sendResponse({ status: 'removed' });
       } else {
-        translatePage().then(() => {
+        translatePage({resume:msg.type === 'resumeWithFast', engine:msg.engine}).then(() => {
           sendResponse({
             status: 'done',
+            fallbackEngine: state.fallbackEngine,
             count: state.translatedCount,
             total: state.totalCount,
             failed: state.failedCount,
@@ -252,7 +256,7 @@
     showPopup(rect, T('popupTranslating'), true);
 
     try {
-      const { engine = 'google', targetLang = 'zh-CN' } = await getSettings();
+      const { engine = 'microsoft', targetLang = 'zh-CN' } = await getSettings();
       const codes = [];
       const resp = await translateKept(text, selectionWithCode(text, range, codes), codes, targetLang, engine);
       if (seq !== selSeq) return;
@@ -306,7 +310,7 @@
   // codes 里）换成占位符，译文回来换回；占位符被引擎弄丢就按原文再问一次——
   // 这两处宁可带回被意译的词，也不能什么都不给。
   async function translateKept(plain, source, codes, targetLang, engine) {
-    const ask = (text) => api.runtime.sendMessage({ type: 'translate', text, engine, targetLang, sourceLang: 'auto' });
+    const ask = (text) => api.runtime.sendMessage({ type: 'translate', text, engine, targetLang, sourceLang: state.sourceLang });
     if (typeof YLSensitive === 'undefined') return ask(plain);
     source = YLSensitive.keepNames(source, codes);
     if (!codes.length) return ask(plain);
@@ -534,11 +538,12 @@
 
   // 状态与设置同步：hover/输入框走 state.engine/targetLang，先从存储初始化，再随改动更新。
   // 注意：必须显式列出所有键——getSettings() 只取 targetLang/engine，读不到行为开关。
-  storageGet(['targetLang', 'engine', 'displayMode', 'hoverTranslate', 'hoverKey',
+  storageGet(['targetLang', 'engine', 'sourceLang', 'displayMode', 'hoverTranslate', 'hoverKey',
     'selectionTranslate', 'inputTranslate', 'inputTargetLang', 'autoTranslateSites',
     'autoTranslateLangs', 'floatBall', 'floatBallTop']).then(s => {
     if (s.engine) state.engine = s.engine;
     if (s.targetLang) state.targetLang = s.targetLang;
+    if (s.sourceLang) state.sourceLang = s.sourceLang;
     if (s.displayMode) state.displayMode = s.displayMode;
     if (s.hoverTranslate === false) hoverEnabled = false;
     if (typeof s.hoverKey === 'string') hoverKey = s.hoverKey;
@@ -612,7 +617,17 @@
         hideAccountNotice();
       }
       if (changes.targetLang) state.targetLang = changes.targetLang.newValue || state.targetLang;
-      if (changes.displayMode) state.displayMode = changes.displayMode.newValue || state.displayMode;
+      if (changes.sourceLang) state.sourceLang = changes.sourceLang.newValue || 'auto';
+      if (changes.displayMode && changes.displayMode.newValue !== state.displayMode) {
+        state.displayMode = changes.displayMode.newValue || 'bilingual';
+        for (const el of document.querySelectorAll('[data-yll-done]')) {
+          const saved = renderedText.get(el);
+          if (!saved) continue;
+          const original = doneText.get(el);
+          clearBlock(el);
+          if (extractText(el) === original) injectTranslation(el, saved.translation, saved.links);
+        }
+      }
       if (changes.hoverTranslate) hoverEnabled = changes.hoverTranslate.newValue !== false;
       if (changes.hoverKey) hoverKey = changes.hoverKey.newValue || hoverKey;
       if (changes.selectionTranslate) selectionEnabled = changes.selectionTranslate.newValue !== false;
@@ -741,7 +756,7 @@
 
   // auto：自动翻译名单触发的（不是用户按的）。账号被拒停下以后，只有用户
   // 自己再按一次翻译（或换引擎）才重试，自动触发不算。
-  async function translatePage({ auto = false, engine } = {}) {
+  async function translatePage({ auto = false, engine, resume = false } = {}) {
     if (state.isTranslating) return;
     hideComparison();
     if (halted && auto) return;
@@ -749,10 +764,12 @@
     hideAccountNotice();
 
     const settings = await getSettings();
-    state.engine = engine || settings.engine || 'google';
+    state.engine = engine || settings.engine || 'microsoft';
     state.targetLang = settings.targetLang || 'zh-CN';
+    state.sourceLang = settings.sourceLang || 'auto';
     state.displayMode = settings.displayMode || 'bilingual';
     void api.runtime.sendMessage({ type: 'featureUse', feature: 'page' }).catch(() => {});
+    state.fallbackEngine = '';
     state.isTranslating = true;
     syncBallMenu();
     const sess = session;
@@ -763,7 +780,7 @@
 
     try {
       state.totalCount = 0;
-      state.translatedCount = 0;
+      state.translatedCount = resume ? document.querySelectorAll('[data-yll-done]').length : 0;
       state.failedCount = 0;
       state.lastError = '';
 
@@ -1169,12 +1186,13 @@
       text: pack.map(r => r.text).join('\n'),
       engine: state.engine,
       targetLang: state.targetLang,
-      sourceLang: 'auto'
+      sourceLang: state.sourceLang
     }), blockTimeoutMs);
     sent.then((resp) => {
       // Stop at the transport boundary, including split paragraphs and retries.
       // Responses from an older page/run must not stop a new translation.
       if (sentSession !== session) return pack.forEach(r => r.resolve(null));
+      if (resp?.fallbackEngine) state.fallbackEngine = resp.fallbackEngine;
       if (accountRefusal(resp)) {
         recordFailure(resp.error);
         haltForAccount(resp);
@@ -1225,7 +1243,7 @@
   }
 
   // 被拒后页面上只出一条提示：没登录给「登录」，额度用完给「购买额度」，
-  // 两种都给「改用免费 Google」（换引擎并立刻重翻）。合理使用上限买额度
+  // 两种都给「改用免费微软翻译」（换引擎并立刻重翻）。合理使用上限买额度
   // 解决不了，只给后者。
   const OI_SITE = 'https://openimmersive.ai';
   let acctNotice = null;
@@ -1255,7 +1273,7 @@
     if (h.code === 'login_required') row.append(button(T('acctLogIn'), true, () => { api.runtime.sendMessage({ type: 'oiLogin' }); }));
     if (h.code === 'out_of_credits') row.append(button(T('acctBuyCredits'), true, open(`${h.site}/#pricing`)));
     if (h.code === 'quota_exceeded') row.append(button(T('acctFastPlus'), true, open(`${h.site}/#pricing`)));
-    row.append(button(T('acctUseGoogle'), false, useFreeGoogle));
+    row.append(button(T('acctUseFree'), false, useFreeMicrosoft));
     const close = document.createElement('button');
     close.type = 'button';
     close.className = 'yll-acct-close';
@@ -1272,10 +1290,10 @@
     if (acctNotice) { acctNotice.remove(); acctNotice = null; }
   }
 
-  async function useFreeGoogle() {
+  async function useFreeMicrosoft() {
     hideAccountNotice();
-    await storageSet({ engine: 'google' });
-    state.engine = 'google';
+    await storageSet({ engine: 'microsoft' });
+    state.engine = 'microsoft';
     halted = null;
     if (active()) removeTranslations();
     translatePage();
@@ -1397,7 +1415,7 @@
       // 新页面重新计数、重新登记；旧页面还在途的块落地时已脱离文档，自然作废
       resetQueues();
       state.totalCount = 0;
-      state.translatedCount = 0;
+      state.translatedCount = resume ? document.querySelectorAll('[data-yll-done]').length : 0;
       state.failedCount = 0;
       state.lastError = '';
       // 新内容大多已被动态翻译接住；这一轮补的是框架复用、只是从隐藏变可见的节点
@@ -1416,7 +1434,7 @@
   const memo = new Map();
 
   function memoKey(text) {
-    return state.engine + '\u0000' + state.targetLang + '\u0000' + text;
+    return state.engine + '\u0000' + state.sourceLang + '\u0000' + state.targetLang + '\u0000' + text;
   }
 
   function remember(key, translation) {
@@ -1473,7 +1491,7 @@
     const hasCode = !!el.querySelector('code, kbd, samp, var');
     if (hasCode && typeof YLSensitive === 'undefined') return;
     const keeps = typeof YLSensitive !== 'undefined';
-    const wantLinks = state.displayMode === 'replace' && !!el.querySelector('a[href]');
+    const wantLinks = !!el.querySelector('a[href]');
     // 送给引擎的版本：codes 记占位符对应的原文，links 记打了标记的链接
     const prepare = (linkStyle) => {
       const codes = [];
@@ -1928,6 +1946,7 @@
   // 复用换了内容的块、撤掉单块的旧译文、清理原块已被删掉的孤儿译文。
   const doneText = new WeakMap();
   const injectedNode = new WeakMap();
+  const renderedText = new WeakMap();
   const injectOwner = new WeakMap();
 
   function clearBlock(el) {
@@ -2057,6 +2076,7 @@
 
   function injectTranslation(el, translation, links) {
     const source = extractText(el);
+    renderedText.set(el, {translation, links});
     // 链接没能按标记认回时这一块退回双语显示：原文和它的链接留在原处可点
     let linked = null;
     if (links) {
@@ -2233,7 +2253,7 @@
   // ===== 工具函数 =====
 
   function getSettings() {
-    return storageGet(['targetLang', 'engine', 'displayMode']);
+    return storageGet(['targetLang', 'engine', 'sourceLang', 'displayMode']);
   }
 
   function escHtml(str) {

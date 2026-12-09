@@ -1,8 +1,8 @@
 {
   "extStoreName": {
-    "message": "Extensão de tradução bilíngue | OpenImmersive"
+    "message": "Open Immersive Translate: tradutor IA, web e PDF"
   },
   "extDescShort": {
-    "message": "Extensão para traduzir sites em modo bilíngue: original e tradução lado a lado. Motores grátis sem cadastro ou sua chave de API."
+    "message": "Tradutor bilíngue de código aberto e privado para web e legendas. Microsoft/Google grátis, IA ou sua chave. PDFs em openimmersive.ai"
   }
 }

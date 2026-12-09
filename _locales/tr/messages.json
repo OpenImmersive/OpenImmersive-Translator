@@ -1,29 +1,348 @@
 {
-  "optFeatureCounts": {"message": "Çeviri özelliklerinin kullanım sayılarını OpenImmersive ile paylaş (URL, dosya adı veya metin içermez)"},
+  "optFeatureCounts": {
+    "message": "Çeviri özelliklerinin kullanım sayılarını OpenImmersive ile paylaş (URL, dosya adı veya metin içermez)"
+  },
   "extStoreName": {
-    "message": "Çeviri eklentisi - iki dilli sayfa çevirisi, açık kaynak | OpenImmersive"
+    "message": "Open Immersive Translate: YZ, web ve PDF çevirmen | Açık kaynak, gizlilik"
   },
   "extDescShort": {
-    "message": "İki dilli okuma için çeviri eklentisi: özgün metin ve çevirisi alt alta. Hesapsız ücretsiz motorlar ya da kendi API anahtarınız."
+    "message": "Açık kaynak, gizli, çift dilli çeviri: web ve altyazı. Ücretsiz Microsoft/Google, YZ ya da kendi anahtarın. PDF: openimmersive.ai"
   },
-  "errFastQuota": {"message": "Bu ayın Fast kotası doldu. Gelecek ay tekrar deneyin."},
-  "acctFastPlus": {"message": "Plus'ı inceleyin · Ayda 10 milyon Fast karakteri"},
+  "errFastQuota": {
+    "message": "Bu ayın Fast kotası doldu. Gelecek ay tekrar deneyin."
+  },
+  "acctFastPlus": {
+    "message": "Plus'ı inceleyin · Ayda 10 milyon Fast karakteri"
+  },
   "errOutOfCredits": {
     "message": "Standard veya Premium için yeterli krediniz yok. Devam etmek için kredi satın alın ya da abone olun. Ücretsiz Google Çeviri’yi de kullanabilirsiniz."
   },
   "acctBuyCredits": {
     "message": "Kredi satın al"
   },
-  "acctUseGoogle": {
-    "message": "Ücretsiz Google Çeviri’yi kullan"
+  "acctUseFree": {
+    "message": "Fast kullan"
   },
   "comparePagePrompt": {
     "message": "Karşılaştırmak için bu sayfayı Standard yapay zekâ ile yeniden çevirin. Yaklaşık $COST$ kredi.",
     "placeholders": {
-      "cost": { "content": "$1" }
+      "cost": {
+        "content": "$1"
+      }
     }
   },
   "comparePageAction": {
     "message": "Standard ile karşılaştır"
+  },
+  "popupFastFree": {
+    "message": "Ücretsiz"
+  },
+  "optAutoLanguages": {
+    "message": "Her zaman çevrilecek diller"
+  },
+  "optModelName": {
+    "message": "Model adı"
+  },
+  "optEngineFree": {
+    "message": "Fast"
+  },
+  "optEngineKeyGroup": {
+    "message": "Özel API anahtarı"
+  },
+  "popupChooseProvider": {
+    "message": "Sağlayıcı seçin"
+  },
+  "optEngineStandard": {
+    "message": "Standard — Bağlamı dikkate alan yapay zekâ çevirisi"
+  },
+  "optEnginePremium": {
+    "message": "Premium — Zorlu işler için yapay zekâ çevirisi"
+  },
+  "optEngineMicrosoft": {
+    "message": "Microsoft Translator"
+  },
+  "optEngineGoogle": {
+    "message": "Google Translate"
+  },
+  "optEngineMyMemory": {
+    "message": "MyMemory"
+  },
+  "optEngineDeepL": {
+    "message": "DeepL"
+  },
+  "optEngineDeepSeek": {
+    "message": "DeepSeek"
+  },
+  "optEngineHint": {
+    "message": "Fast ücretsizdir ve oturum açmayı gerektirmez. Önce Microsoft, sorun olursa sırasıyla Google ve MyMemory kullanılır. Tarayıcı sağlayıcılara doğrudan bağlanır. Standard ve Premium hesap kredilerini kullanır."
+  },
+  "optAccountHint": {
+    "message": "Fast ücretsizdir ve oturum açmayı gerektirmez. Önce Microsoft, sorun olursa sırasıyla Google ve MyMemory kullanılır. Tarayıcı sağlayıcılara doğrudan bağlanır. Standard ve Premium hesap kredilerini kullanır."
+  },
+  "welcomeEngines": {
+    "message": "Fast ücretsizdir ve oturum açmayı gerektirmez. Önce Microsoft, sorun olursa sırasıyla Google ve MyMemory kullanılır. Tarayıcı sağlayıcılara doğrudan bağlanır. Standard ve Premium hesap kredilerini kullanır."
+  },
+  "acctDismiss": {
+    "message": "Kapalı"
+  },
+  "acctLogIn": {
+    "message": "Giriş yapmak"
+  },
+  "extName": {
+    "message": "OpenImmersive Translator"
+  },
+  "optReplace": {
+    "message": "Yalnızca çeviri"
+  },
+  "optShow": {
+    "message": "Göstermek"
+  },
+  "popupAccountCredits": {
+    "message": "$COUNT$ kredi",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupAllLanguages": {
+    "message": "$COUNT$ dilin tamamı…",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupAlwaysSite": {
+    "message": "Bu siteyi her zaman çevir"
+  },
+  "popupHover": {
+    "message": "Çeviriyi üzerine getirin (Alt tuşunu bir paragrafın üzerinde tutun)"
+  },
+  "popupMoreSettings": {
+    "message": "Ayarlar"
+  },
+  "popupPdfLink": {
+    "message": "📄 PDF'yi çevirin (düzeni korur) →"
+  },
+  "popupSignupAI": {
+    "message": "Standard ve Premium kullanmak için oturum açın"
+  },
+  "popupSignupCredits": {
+    "message": "Ücretsiz kaydolun ve $COUNT$ AI kredisi kazanın",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupSwitched": {
+    "message": "$1'e geçildi"
+  },
+  "popupTranslatePage": {
+    "message": "Bu sayfayı çevir"
+  },
+  "popupTryStandard": {
+    "message": "$COUNT$ krediyle oturum açıldı. Bu sayfa Standard ile çevrilsin mi?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAI": {
+    "message": "AI · kredi kullanır"
+  },
+  "uiBrowser": {
+    "message": "Tarayıcınızdan önceden seçilmiştir."
+  },
+  "uiChange": {
+    "message": "Açılır pencerede istediğiniz zaman değiştirin."
+  },
+  "uiClick": {
+    "message": "Tıklamak"
+  },
+  "uiContext": {
+    "message": "Bağlama duyarlı yapay zeka çevirisi"
+  },
+  "uiDefault": {
+    "message": "Varsayılan"
+  },
+  "uiDevice": {
+    "message": "Yalnızca bu cihaza kaydedildi"
+  },
+  "uiDirect": {
+    "message": "Fast doğrudan gider"
+  },
+  "uiFast": {
+    "message": "Fast · ücretsiz, oturum açılmıyor"
+  },
+  "uiFile": {
+    "message": "Dosyayı çevirme →"
+  },
+  "uiFree": {
+    "message": "Ücretsiz"
+  },
+  "uiKeep": {
+    "message": "Fast'i sakla"
+  },
+  "uiKey": {
+    "message": "API anahtarınız"
+  },
+  "uiLang": {
+    "message": "Dilinizi seçin"
+  },
+  "uiLater": {
+    "message": "Şimdi değil"
+  },
+  "uiLicense": {
+    "message": "AGPL-3.0, GitHub'de"
+  },
+  "uiLocal": {
+    "message": "Anahtarlar yerel kalır"
+  },
+  "uiModes": {
+    "message": "Yan yana veya yalnızca çeviri"
+  },
+  "uiOffer": {
+    "message": "Bu sayfayı çevirmek için Standard kullanılsın mı?"
+  },
+  "uiOffice": {
+    "message": "Ofis dosyaları"
+  },
+  "uiOnSite": {
+    "message": "openimmersive.ai'de"
+  },
+  "uiOneClick": {
+    "message": "↑ herhangi bir sayfayı çevirmek için tek tıklama"
+  },
+  "uiOpen": {
+    "message": "Açık kaynak"
+  },
+  "uiOpenPage": {
+    "message": "Bir sayfa aç →"
+  },
+  "uiPdf": {
+    "message": "PDF, düzen tutuldu"
+  },
+  "uiPdfLink": {
+    "message": "PDF'yi çevir →"
+  },
+  "uiPin": {
+    "message": "Araç çubuğuna sabitle"
+  },
+  "uiProfessional": {
+    "message": "Zorlu, profesyonel metinler için"
+  },
+  "uiServers": {
+    "message": "Sunucularımız aracılığıyla değil"
+  },
+  "uiService": {
+    "message": "Hizmet"
+  },
+  "uiSettings": {
+    "message": "Ayarları aç →"
+  },
+  "uiSide": {
+    "message": "Yan yana"
+  },
+  "uiSign": {
+    "message": "Ücretsiz kaydolun"
+  },
+  "uiSiteFree": {
+    "message": "Web sitesinde ücretsiz"
+  },
+  "uiStandard": {
+    "message": "Standard'i kullan"
+  },
+  "uiStep1": {
+    "message": "1. Adım"
+  },
+  "uiStep2": {
+    "message": "2. Adım"
+  },
+  "uiStep3": {
+    "message": "3. Adım"
+  },
+  "uiSubtitle": {
+    "message": "Altyazı ve metin dosyaları"
+  },
+  "uiThen": {
+    "message": "Daha sonra"
+  },
+  "uiTry": {
+    "message": "Deneyin"
+  },
+  "uiWeb": {
+    "message": "Herhangi bir web sayfası"
+  },
+  "welcomeHover": {
+    "message": "Fareyle üzerine gelindiğinde çeviri"
+  },
+  "welcomeHoverBody": {
+    "message": "Çevirmek için paragrafın üzerinde Alt tuşunu basılı tutun."
+  },
+  "welcomeLead": {
+    "message": "Üç hızlı adım."
+  },
+  "welcomePDF": {
+    "message": "PDF'yi çevirme"
+  },
+  "welcomePin": {
+    "message": "1. Sabitleyin"
+  },
+  "welcomePinBody": {
+    "message": "Uzantıyı tarayıcınızın araç çubuğuna sabitleyin."
+  },
+  "welcomeSelect": {
+    "message": "Seçim çevirisi"
+  },
+  "welcomeSelectBody": {
+    "message": "Bir pasajı çevirmek için metni seçin."
+  },
+  "welcomeSignup": {
+    "message": "Üye olmak"
+  },
+  "welcomeSignupAI": {
+    "message": "Standard ve Premium, openimmersive.ai hesabınızdaki kredileri kullanır."
+  },
+  "welcomeTitle": {
+    "message": "OpenImmersive Translator'a hoş geldiniz"
+  },
+  "welcomeTranslate": {
+    "message": "Çevir"
+  },
+  "welcomeTry": {
+    "message": "2. Deneyin"
+  },
+  "welcomeTryTitle": {
+    "message": "Artık hazırsın. Hemen burada deneyin."
+  },
+  "welcomeUse": {
+    "message": "3. Bir sayfayı çevirin"
+  },
+  "welcomeUseBody": {
+    "message": "Bir web sayfası açın ve çevirisini görmek için Alt+T tuşlarına basın."
+  },
+  "cardLogin": {
+    "message": "Standard ve Premium için yapay zekâ kredisi gerekir"
+  },
+  "cardEmpty": {
+    "message": "Yapay zekâ kredileriniz tükendi"
+  },
+  "cardBuyBody": {
+    "message": "Standard ve Premium kullanmaya devam etmek için kredi satın alın. Fast ücretsizdir."
+  },
+  "cardLimit": {
+    "message": "Bu ayki yapay zekâ sınırına ulaştınız"
+  },
+  "cardFast": {
+    "message": "Fast kullan"
+  },
+  "optSignIn": {
+    "message": "Giriş yap / Kaydol"
+  },
+  "optAcctSignedOut": {
+    "message": "Oturum açılmadı. Kayıt ücretsizdir. “Oturum aç / Kaydol” düğmesine basın, işlemi web sitesinde tamamlayın, ardından buraya dönüp sayfayı yenileyin."
   }
 }

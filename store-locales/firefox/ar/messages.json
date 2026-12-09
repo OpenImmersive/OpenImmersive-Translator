@@ -1,8 +1,8 @@
 {
   "extStoreName": {
-    "message": "إضافة ترجمة ثنائية اللغة | OpenImmersive"
+    "message": "Open Immersive Translate: ترجمة الويب وPDF"
   },
   "extDescShort": {
-    "message": "إضافة ترجمة للقراءة بلغتين: النص الأصلي وترجمته أسفل كل فقرة. محركات مجانية بدون حساب، أو مفتاح API الخاص بك."
+    "message": "مترجم ثنائي اللغة مفتوح المصدر وخاص للويب والترجمات. Microsoft/Google مجاناً أو ذكاء اصطناعي أو مفتاحك. PDF على openimmersive.ai"
   }
 }

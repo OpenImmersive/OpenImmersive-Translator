@@ -1,8 +1,8 @@
 {
   "extStoreName": {
-    "message": "Translate Extension: Side by Side | OpenImmersive"
+    "message": "Open Immersive Translate: AI, Web & PDF Translator"
   },
   "extDescShort": {
-    "message": "Translate extension for bilingual reading: original and translation side by side. Free engines with no account, or your own API key."
+    "message": "Open-source, privacy-first bilingual web & subtitle translator. Free Microsoft/Google, AI or your key. PDFs on openimmersive.ai"
   }
 }

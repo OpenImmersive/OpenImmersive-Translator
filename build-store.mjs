@@ -28,7 +28,7 @@ const SHIP = [
   'file-translate.js', 'languages.js', 'i18n.js',
   'popup.html', 'popup.js', 'options.html', 'options.js',
   'welcome.html', 'welcome.js',
-  'icons', 'LICENSE', 'PRIVACY.md',
+  'icons', 'welcome-assets', 'LICENSE', 'PRIVACY.md',
 ];
 // _locales must be copied on its own: the underscore-prefix filter below exists
 // to keep local scratch out of the package, and it would swallow this too.

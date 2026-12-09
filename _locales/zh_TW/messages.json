@@ -1,29 +1,348 @@
 {
-  "optFeatureCounts": {"message": "向 OpenImmersive 分享翻譯功能使用次數（不含網址、檔名或文字）"},
+  "optFeatureCounts": {
+    "message": "向 OpenImmersive 分享翻譯功能使用次數（不含網址、檔名或文字）"
+  },
   "extStoreName": {
-    "message": "翻譯擴充功能 - 雙語對照網頁翻譯，免費開源 | OpenImmersive"
+    "message": "開源沉浸式翻譯 - 網頁翻譯 | PDF翻譯 | AI翻譯 | 雙語對照 | 隱私優先"
   },
   "extDescShort": {
-    "message": "免費開源的翻譯擴充功能：譯文顯示在每段原文下方，雙語對照，保留頁面版面。免費引擎不用註冊，也可填自己的 DeepL、OpenAI、DeepSeek 金鑰。支援選取、懸停和輸入框翻譯，199 種語言。"
+    "message": "開源、隱私優先的雙語對照翻譯：網頁逐段對照，支援字幕檔。微軟、Google 免費免註冊，也可用 AI 或自己的金鑰。官網支援 PDF 保留版面翻譯。"
   },
-  "errFastQuota": {"message": "本月 Fast 額度已用完，請下個月再試。"},
-  "acctFastPlus": {"message": "查看 Plus · 每月 1,000 萬 Fast 字元"},
+  "errFastQuota": {
+    "message": "本月 Fast 額度已用完，請下個月再試。"
+  },
+  "acctFastPlus": {
+    "message": "查看 Plus · 每月 1,000 萬 Fast 字元"
+  },
   "errOutOfCredits": {
     "message": "點數不足，無法使用 Standard 或 Premium。請購買點數或訂閱方案以繼續，也可以改用免費的 Google 翻譯。"
   },
   "acctBuyCredits": {
     "message": "購買點數"
   },
-  "acctUseGoogle": {
-    "message": "使用免費 Google 翻譯"
+  "acctUseFree": {
+    "message": "改用 Fast"
   },
   "comparePagePrompt": {
     "message": "用 Standard AI 重新翻譯這一頁來比較，約 $COST$ 點。",
     "placeholders": {
-      "cost": { "content": "$1" }
+      "cost": {
+        "content": "$1"
+      }
     }
   },
   "comparePageAction": {
     "message": "用 Standard 比較"
+  },
+  "popupFastFree": {
+    "message": "免費"
+  },
+  "optAutoLanguages": {
+    "message": "總是翻譯的語言"
+  },
+  "optModelName": {
+    "message": "模型名稱"
+  },
+  "optEngineFree": {
+    "message": "Fast"
+  },
+  "optEngineKeyGroup": {
+    "message": "自訂 API Key"
+  },
+  "popupChooseProvider": {
+    "message": "選擇服務商"
+  },
+  "optEngineStandard": {
+    "message": "Standard — 結合上下文的 AI 翻譯"
+  },
+  "optEnginePremium": {
+    "message": "Premium — 適合專業情境的 AI 翻譯"
+  },
+  "optEngineMicrosoft": {
+    "message": "Microsoft Translator"
+  },
+  "optEngineGoogle": {
+    "message": "Google Translate"
+  },
+  "optEngineMyMemory": {
+    "message": "MyMemory"
+  },
+  "optEngineDeepL": {
+    "message": "DeepL"
+  },
+  "optEngineDeepSeek": {
+    "message": "DeepSeek"
+  },
+  "optEngineHint": {
+    "message": "Fast 免費，無須登入。預設使用微軟翻譯，失敗時依序改用 Google 和 MyMemory。瀏覽器直接連線至服務商。Standard 和 Premium 使用帳戶點數。"
+  },
+  "optAccountHint": {
+    "message": "Fast 免費，無須登入。預設使用微軟翻譯，失敗時依序改用 Google 和 MyMemory。瀏覽器直接連線至服務商。Standard 和 Premium 使用帳戶點數。"
+  },
+  "welcomeEngines": {
+    "message": "Fast 免費，無須登入。預設使用微軟翻譯，失敗時依序改用 Google 和 MyMemory。瀏覽器直接連線至服務商。Standard 和 Premium 使用帳戶點數。"
+  },
+  "acctDismiss": {
+    "message": "關閉"
+  },
+  "acctLogIn": {
+    "message": "登入"
+  },
+  "extName": {
+    "message": "OpenImmersive Translator"
+  },
+  "optReplace": {
+    "message": "僅譯文"
+  },
+  "optShow": {
+    "message": "展示"
+  },
+  "popupAccountCredits": {
+    "message": "$COUNT$ 學分",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupAllLanguages": {
+    "message": "所有 $COUNT$ 種語言...",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupAlwaysSite": {
+    "message": "始終翻譯網站"
+  },
+  "popupHover": {
+    "message": "懸停翻譯（按住 Alt）"
+  },
+  "popupMoreSettings": {
+    "message": "設定"
+  },
+  "popupPdfLink": {
+    "message": "📄 翻譯 PDF（保留版面）→"
+  },
+  "popupSignupAI": {
+    "message": "登入後可使用 Standard 和 Premium"
+  },
+  "popupSignupCredits": {
+    "message": "免費註冊並獲得 $COUNT$ AI 點數",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupSwitched": {
+    "message": "切換到$1"
+  },
+  "popupTranslatePage": {
+    "message": "翻譯此頁"
+  },
+  "popupTryStandard": {
+    "message": "使用 $COUNT$ 點數登入。用 Standard 翻譯此頁？",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAI": {
+    "message": "AI · 使用點數"
+  },
+  "uiBrowser": {
+    "message": "已依瀏覽器語言預選。"
+  },
+  "uiChange": {
+    "message": "隨時可在彈出視窗中變更。"
+  },
+  "uiClick": {
+    "message": "點選"
+  },
+  "uiContext": {
+    "message": "結合上下文翻譯"
+  },
+  "uiDefault": {
+    "message": "預設"
+  },
+  "uiDevice": {
+    "message": "僅保存在此設備上"
+  },
+  "uiDirect": {
+    "message": "Fast 引擎直連"
+  },
+  "uiFast": {
+    "message": " Fast"
+  },
+  "uiFile": {
+    "message": "翻譯文件 →"
+  },
+  "uiFree": {
+    "message": "免費"
+  },
+  "uiKeep": {
+    "message": "繼續使用 Fast"
+  },
+  "uiKey": {
+    "message": "自備金鑰"
+  },
+  "uiLang": {
+    "message": "選擇目標語言"
+  },
+  "uiLater": {
+    "message": "現在不要"
+  },
+  "uiLicense": {
+    "message": "在 GitHub 查看 AGPL-3.0 原始碼"
+  },
+  "uiLocal": {
+    "message": "金鑰儲存在本機"
+  },
+  "uiModes": {
+    "message": "雙語對照或僅顯示譯文"
+  },
+  "uiOffer": {
+    "message": "使用 Standard 翻譯此頁面？"
+  },
+  "uiOffice": {
+    "message": "Office 檔案"
+  },
+  "uiOnSite": {
+    "message": "在 openimmersive.ai 上"
+  },
+  "uiOneClick": {
+    "message": "↑ 一鍵翻譯任意頁面"
+  },
+  "uiOpen": {
+    "message": "開源"
+  },
+  "uiOpenPage": {
+    "message": "開啟頁面 →"
+  },
+  "uiPdf": {
+    "message": "PDF 翻譯，保留版面"
+  },
+  "uiPdfLink": {
+    "message": "翻譯 PDF →"
+  },
+  "uiPin": {
+    "message": "固定到工具列"
+  },
+  "uiProfessional": {
+    "message": "適用於要求嚴格的專業文本"
+  },
+  "uiServers": {
+    "message": "不通過我們的伺服器"
+  },
+  "uiService": {
+    "message": "翻譯服務"
+  },
+  "uiSettings": {
+    "message": "打開設定 →"
+  },
+  "uiSide": {
+    "message": "雙語對照"
+  },
+  "uiSign": {
+    "message": "免費註冊"
+  },
+  "uiSiteFree": {
+    "message": "可在官網免費使用"
+  },
+  "uiStandard": {
+    "message": "使用 Standard"
+  },
+  "uiStep1": {
+    "message": "步驟1"
+  },
+  "uiStep2": {
+    "message": "步驟2"
+  },
+  "uiStep3": {
+    "message": "步驟3"
+  },
+  "uiSubtitle": {
+    "message": "字幕和文字文件"
+  },
+  "uiThen": {
+    "message": "然後"
+  },
+  "uiTry": {
+    "message": "試譯一句"
+  },
+  "uiWeb": {
+    "message": "任何網頁"
+  },
+  "welcomeHover": {
+    "message": "懸停翻譯"
+  },
+  "welcomeHoverBody": {
+    "message": "將 Alt 放在段落上即可翻譯它。"
+  },
+  "welcomeLead": {
+    "message": "三個快速步驟。"
+  },
+  "welcomePDF": {
+    "message": "翻譯 PDF"
+  },
+  "welcomePin": {
+    "message": "1.固定它"
+  },
+  "welcomePinBody": {
+    "message": "將擴充功能固定到瀏覽器工具列。"
+  },
+  "welcomeSelect": {
+    "message": "精選翻譯"
+  },
+  "welcomeSelectBody": {
+    "message": "選擇要翻譯段落的文字。"
+  },
+  "welcomeSignup": {
+    "message": "報名"
+  },
+  "welcomeSignupAI": {
+    "message": "Standard 和 Premium 使用 openimmersive.ai 帳戶中的點數。"
+  },
+  "welcomeTitle": {
+    "message": "歡迎使用開放式沉浸式翻譯器"
+  },
+  "welcomeTranslate": {
+    "message": "翻譯"
+  },
+  "welcomeTry": {
+    "message": "2. 嘗試一下"
+  },
+  "welcomeTryTitle": {
+    "message": "你已經準備好了。就在這裡嘗試一下。"
+  },
+  "welcomeUse": {
+    "message": "3. 翻譯頁面"
+  },
+  "welcomeUseBody": {
+    "message": "開啟網頁後按 Alt+T 即可翻譯。"
+  },
+  "cardLogin": {
+    "message": "使用 Standard 和 Premium 需要 AI 點數"
+  },
+  "cardEmpty": {
+    "message": "你的 AI 點數已用完"
+  },
+  "cardBuyBody": {
+    "message": "購買點數即可繼續使用 Standard 和 Premium。Fast 一律免費。"
+  },
+  "cardLimit": {
+    "message": "本月 AI 用量已達上限"
+  },
+  "cardFast": {
+    "message": "改用 Fast"
+  },
+  "optSignIn": {
+    "message": "登入 / 註冊"
+  },
+  "optAcctSignedOut": {
+    "message": "尚未登入。註冊免費。點選「登入／註冊」，在官網完成後返回並重新整理。"
   }
 }

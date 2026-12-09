@@ -1,29 +1,348 @@
 {
-  "optFeatureCounts": {"message": "Compartilhar com o OpenImmersive a contagem de uso de cada função de tradução, sem URLs, nomes de arquivos ou texto"},
+  "optFeatureCounts": {
+    "message": "Compartilhar com o OpenImmersive a contagem de uso de cada função de tradução, sem URLs, nomes de arquivos ou texto"
+  },
   "extStoreName": {
-    "message": "Extensão para traduzir sites - bilíngue, código aberto | OpenImmersive"
+    "message": "Open Immersive Translate: tradutor IA, web e PDF | Open source, privado"
   },
   "extDescShort": {
-    "message": "Extensão para traduzir sites em modo bilíngue: original e tradução lado a lado. Motores grátis sem cadastro ou sua chave de API."
+    "message": "Tradutor bilíngue de código aberto e privado para web e legendas. Microsoft/Google grátis, IA ou sua chave. PDFs em openimmersive.ai"
   },
-  "errFastQuota": {"message": "O limite do Fast deste mês acabou. Tente novamente no mês que vem."},
-  "acctFastPlus": {"message": "Ver Plus · 10 milhões de caracteres Fast por mês"},
+  "errFastQuota": {
+    "message": "O limite do Fast deste mês acabou. Tente novamente no mês que vem."
+  },
+  "acctFastPlus": {
+    "message": "Ver Plus · 10 milhões de caracteres Fast por mês"
+  },
   "errOutOfCredits": {
     "message": "Você não tem créditos suficientes para usar o Standard ou o Premium. Compre créditos ou assine para continuar, ou use o mecanismo gratuito do Google."
   },
   "acctBuyCredits": {
     "message": "Comprar créditos"
   },
-  "acctUseGoogle": {
-    "message": "Usar o Google grátis"
+  "acctUseFree": {
+    "message": "Usar Fast"
   },
   "comparePagePrompt": {
     "message": "Traduza esta página novamente com a IA Standard para comparar. Cerca de $COST$ créditos.",
     "placeholders": {
-      "cost": { "content": "$1" }
+      "cost": {
+        "content": "$1"
+      }
     }
   },
   "comparePageAction": {
     "message": "Comparar com Standard"
+  },
+  "popupFastFree": {
+    "message": "Grátis"
+  },
+  "optAutoLanguages": {
+    "message": "Idiomas para sempre traduzir"
+  },
+  "optModelName": {
+    "message": "Nome do modelo"
+  },
+  "optEngineFree": {
+    "message": "Fast"
+  },
+  "optEngineKeyGroup": {
+    "message": "Chave de API personalizada"
+  },
+  "popupChooseProvider": {
+    "message": "Escolha um provedor"
+  },
+  "optEngineStandard": {
+    "message": "Standard — Tradução por IA que considera o contexto"
+  },
+  "optEnginePremium": {
+    "message": "Premium — Tradução por IA para trabalhos exigentes"
+  },
+  "optEngineMicrosoft": {
+    "message": "Microsoft Translator"
+  },
+  "optEngineGoogle": {
+    "message": "Google Translate"
+  },
+  "optEngineMyMemory": {
+    "message": "MyMemory"
+  },
+  "optEngineDeepL": {
+    "message": "DeepL"
+  },
+  "optEngineDeepSeek": {
+    "message": "DeepSeek"
+  },
+  "optEngineHint": {
+    "message": "Fast é gratuito e não exige login. A Microsoft é o provedor padrão, com Google e MyMemory como alternativas. O navegador se conecta diretamente a cada provedor. Standard e Premium usam créditos da conta."
+  },
+  "optAccountHint": {
+    "message": "Fast é gratuito e não exige login. A Microsoft é o provedor padrão, com Google e MyMemory como alternativas. O navegador se conecta diretamente a cada provedor. Standard e Premium usam créditos da conta."
+  },
+  "welcomeEngines": {
+    "message": "Fast é gratuito e não exige login. A Microsoft é o provedor padrão, com Google e MyMemory como alternativas. O navegador se conecta diretamente a cada provedor. Standard e Premium usam créditos da conta."
+  },
+  "acctDismiss": {
+    "message": "Fechar"
+  },
+  "acctLogIn": {
+    "message": "Conecte-se"
+  },
+  "extName": {
+    "message": "OpenImmersive Translator"
+  },
+  "optReplace": {
+    "message": "Somente tradução"
+  },
+  "optShow": {
+    "message": "Mostrar"
+  },
+  "popupAccountCredits": {
+    "message": "$COUNT$ créditos",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupAllLanguages": {
+    "message": "Todos os $COUNT$ idiomas…",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupAlwaysSite": {
+    "message": "Sempre traduza este site"
+  },
+  "popupHover": {
+    "message": "Passe o mouse sobre a tradução (mantenha Alt sobre um parágrafo)"
+  },
+  "popupMoreSettings": {
+    "message": "Configurações"
+  },
+  "popupPdfLink": {
+    "message": "📄 Traduzir um PDF (mantém o layout) →"
+  },
+  "popupSignupAI": {
+    "message": "Entre para usar Standard e Premium"
+  },
+  "popupSignupCredits": {
+    "message": "🎉 Cadastre-se gratuitamente e ganhe $COUNT$ créditos de IA",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupSwitched": {
+    "message": "Mudou para $1"
+  },
+  "popupTranslatePage": {
+    "message": "Traduzir esta página"
+  },
+  "popupTryStandard": {
+    "message": "Assinado com $COUNT$ créditos. Traduzir esta página com Standard?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAI": {
+    "message": "IA · usa créditos"
+  },
+  "uiBrowser": {
+    "message": "Pré-selecionado no seu navegador."
+  },
+  "uiChange": {
+    "message": "Altere-o a qualquer momento no pop-up."
+  },
+  "uiClick": {
+    "message": "Clique"
+  },
+  "uiContext": {
+    "message": "Tradução de IA baseada no contexto"
+  },
+  "uiDefault": {
+    "message": "Padrão"
+  },
+  "uiDevice": {
+    "message": "Salvo apenas neste dispositivo"
+  },
+  "uiDirect": {
+    "message": "Fast vai direto"
+  },
+  "uiFast": {
+    "message": "Fast · gratuito, sem login"
+  },
+  "uiFile": {
+    "message": "Traduzir um arquivo →"
+  },
+  "uiFree": {
+    "message": "Grátis"
+  },
+  "uiKeep": {
+    "message": "Mantenha Fast"
+  },
+  "uiKey": {
+    "message": "Sua chave de API"
+  },
+  "uiLang": {
+    "message": "Escolha seu idioma"
+  },
+  "uiLater": {
+    "message": "Agora não"
+  },
+  "uiLicense": {
+    "message": "AGPL-3.0 em GitHub"
+  },
+  "uiLocal": {
+    "message": "As chaves permanecem locais"
+  },
+  "uiModes": {
+    "message": "Lado a lado ou apenas tradução"
+  },
+  "uiOffer": {
+    "message": "Usar Standard para traduzir esta página?"
+  },
+  "uiOffice": {
+    "message": "Arquivos de escritório"
+  },
+  "uiOnSite": {
+    "message": "Em openimmersive.ai"
+  },
+  "uiOneClick": {
+    "message": "↑ um clique para traduzir qualquer página"
+  },
+  "uiOpen": {
+    "message": "Código aberto"
+  },
+  "uiOpenPage": {
+    "message": "Abra uma página →"
+  },
+  "uiPdf": {
+    "message": "PDF, layout mantido"
+  },
+  "uiPdfLink": {
+    "message": "Traduzir um PDF →"
+  },
+  "uiPin": {
+    "message": "Fixar na barra de ferramentas"
+  },
+  "uiProfessional": {
+    "message": "Para textos exigentes e profissionais"
+  },
+  "uiServers": {
+    "message": "Não através de nossos servidores"
+  },
+  "uiService": {
+    "message": "Serviço"
+  },
+  "uiSettings": {
+    "message": "Abra configurações →"
+  },
+  "uiSide": {
+    "message": "Lado a lado"
+  },
+  "uiSign": {
+    "message": "Cadastre-se gratuitamente"
+  },
+  "uiSiteFree": {
+    "message": "Gratuito no site"
+  },
+  "uiStandard": {
+    "message": "Usar Standard"
+  },
+  "uiStep1": {
+    "message": "Passo 1"
+  },
+  "uiStep2": {
+    "message": "Etapa 2"
+  },
+  "uiStep3": {
+    "message": "Etapa 3"
+  },
+  "uiSubtitle": {
+    "message": "Legendas e arquivos de texto"
+  },
+  "uiThen": {
+    "message": "então"
+  },
+  "uiTry": {
+    "message": "Experimente"
+  },
+  "uiWeb": {
+    "message": "Qualquer página da web"
+  },
+  "welcomeHover": {
+    "message": "Tradução instantânea"
+  },
+  "welcomeHoverBody": {
+    "message": "Segure Alt sobre um parágrafo para traduzi-lo."
+  },
+  "welcomeLead": {
+    "message": "Três passos rápidos."
+  },
+  "welcomePDF": {
+    "message": "Traduzir um PDF"
+  },
+  "welcomePin": {
+    "message": "1. Fixe"
+  },
+  "welcomePinBody": {
+    "message": "Fixe a extensão na barra de ferramentas do seu navegador."
+  },
+  "welcomeSelect": {
+    "message": "Tradução de seleção"
+  },
+  "welcomeSelectBody": {
+    "message": "Selecione o texto para traduzir uma passagem."
+  },
+  "welcomeSignup": {
+    "message": "Inscrever-se"
+  },
+  "welcomeSignupAI": {
+    "message": "Standard e Premium usam os créditos da sua conta em openimmersive.ai."
+  },
+  "welcomeTitle": {
+    "message": "Bem-vindo ao tradutor OpenImmersive"
+  },
+  "welcomeTranslate": {
+    "message": "Traduzir"
+  },
+  "welcomeTry": {
+    "message": "2. Experimente"
+  },
+  "welcomeTryTitle": {
+    "message": "Você está pronto. Experimente aqui mesmo."
+  },
+  "welcomeUse": {
+    "message": "3. Traduza uma página"
+  },
+  "welcomeUseBody": {
+    "message": "Abra uma página da web e pressione Alt+T para ver sua tradução."
+  },
+  "cardLogin": {
+    "message": "Standard e Premium exigem créditos de IA"
+  },
+  "cardEmpty": {
+    "message": "Seus créditos de IA acabaram"
+  },
+  "cardBuyBody": {
+    "message": "Compre créditos para continuar usando Standard e Premium. Fast continua gratuito."
+  },
+  "cardLimit": {
+    "message": "Você atingiu o limite mensal de IA"
+  },
+  "cardFast": {
+    "message": "Usar Fast"
+  },
+  "optSignIn": {
+    "message": "Entrar / Cadastrar-se"
+  },
+  "optAcctSignedOut": {
+    "message": "Você não está conectado. O cadastro é gratuito. Selecione “Entrar / Cadastrar-se”, conclua o processo no site, volte e atualize a página."
   }
 }

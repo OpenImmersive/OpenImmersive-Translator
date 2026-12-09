@@ -1,5 +1,7 @@
 {
-  "optFeatureCounts": {"message": "向 OpenImmersive 分享翻译功能使用次数（不含网址、文件名或文本）"},
+  "optFeatureCounts": {
+    "message": "向 OpenImmersive 分享翻译功能使用次数（不含网址、文件名或文本）"
+  },
   "extName": {
     "message": "OpenImmersive Translator"
   },
@@ -42,10 +44,10 @@
     "message": "快捷键：<kbd>Alt+T</kbd>/<kbd>Alt+A</kbd> 整页翻译或恢复 · <kbd>Alt+W</kbd> 翻译整页 · 输入框 <kbd>Alt+Enter</kbd> 译成外语"
   },
   "popupPdfLink": {
-    "message": "翻译 PDF 文件 →"
+    "message": "📄 翻译 PDF（保留排版）→"
   },
   "popupMoreSettings": {
-    "message": "更多设置"
+    "message": "设置"
   },
   "popupUnsupportedPage": {
     "message": "此页面不支持翻译"
@@ -117,7 +119,7 @@
     "message": "退出登录"
   },
   "optAccountHintSignedIn": {
-    "message": "Standard 和 Premium 使用这个账号的积分；免费 Google 档无需账号。可以在这里或官网退出登录。插件本身不保存你的密码。"
+    "message": "Standard 和 Premium 使用这个账号的积分；免费 Fast 档无需账号。可以在这里或官网退出登录。插件本身不保存你的密码。"
   },
   "optSignOutFailed": {
     "message": "退出登录失败：$ERROR$",
@@ -131,7 +133,7 @@
     "message": "刷新状态"
   },
   "optAccountHint": {
-    "message": "Standard 和 Premium 使用 OpenImmersive 账号的积分；免费 Google 档无需账号。插件本身不保存你的密码。"
+    "message": "Fast 免费，无需登录。默认用微软翻译，失败时依次改用谷歌和 MyMemory。浏览器直连服务商。Standard 和 Premium 使用账户积分。"
   },
   "optCommon": {
     "message": "常用设置"
@@ -149,7 +151,7 @@
     "message": "双语对照（原文 + 译文）"
   },
   "optReplace": {
-    "message": "仅显示译文"
+    "message": "仅译文"
   },
   "optDisplayHint": {
     "message": "仅显示译文时原文只是被隐藏，「恢复原文」可完整还原。"
@@ -194,16 +196,16 @@
     "message": "翻译引擎"
   },
   "optEngineFree": {
-    "message": "免费引擎（无需 API Key）"
+    "message": "Fast"
   },
   "optEngineGoogle": {
-    "message": "Google 翻译 ⭐ 推荐（默认）"
+    "message": "Google Translate"
   },
   "optEngineMicrosoft": {
-    "message": "Microsoft 翻译（无需 Key）"
+    "message": "Microsoft Translator"
   },
   "optEngineMyMemory": {
-    "message": "MyMemory（备用）"
+    "message": "MyMemory"
   },
   "optEngineLibre": {
     "message": "LibreTranslate（开源，需实例地址）"
@@ -212,22 +214,22 @@
     "message": "AI 档（用官网账号积分，无需自备 Key）"
   },
   "optEngineStandard": {
-    "message": "Standard — 上下文更自然的 AI 翻译"
+    "message": "Standard — 结合上下文的 AI 翻译"
   },
   "optEnginePremium": {
-    "message": "Premium — 顶级模型，专业场景"
+    "message": "Premium — 适合专业场景的 AI 翻译"
   },
   "optEngineKeyGroup": {
-    "message": "高质量引擎（自带 API Key）"
+    "message": "自定义 API Key"
   },
   "optEngineDeepL": {
-    "message": "DeepL（质量最高，免费 50 万字/月）"
+    "message": "DeepL"
   },
   "optEngineDeepSeek": {
-    "message": "DeepSeek（AI 翻译，成本极低）"
+    "message": "DeepSeek"
   },
   "optEngineHint": {
-    "message": "默认用免费的 Google，够日常使用；被限流时会自动改用 Microsoft 兜底。<strong>AI 档</strong>用 <a href=\"https://openimmersive.ai\" target=\"_blank\" rel=\"noopener\">官网账号</a>的积分，在浏览器里登录官网即可生效（插件不保存任何登录凭据）；也可以自备 API Key 走下面的引擎。"
+    "message": "Fast 免费，无需登录。默认用微软翻译，失败时依次改用谷歌和 MyMemory。浏览器直连服务商。Standard 和 Premium 使用账户积分。"
   },
   "optDeepLKey": {
     "message": "DeepL API Key"
@@ -242,13 +244,13 @@
     "message": "DeepSeek API Key"
   },
   "optDeepSeekHint": {
-    "message": "在 <a href=\"https://platform.deepseek.com\" target=\"_blank\" rel=\"noopener\">platform.deepseek.com</a> 获取，成本约 $0.001/千字。"
+    "message": "在 <a href=\"https://platform.deepseek.com\" target=\"_blank\" rel=\"noopener\">platform.deepseek.com</a> 获取，成本约 $$0.001/千字。"
   },
   "optOpenAIKey": {
     "message": "OpenAI API Key"
   },
   "optOpenAIHint": {
-    "message": "在 <a href=\"https://platform.openai.com\" target=\"_blank\" rel=\"noopener\">platform.openai.com</a> 获取，使用 gpt-4o-mini。"
+    "message": "在 <a href=\"https://platform.openai.com\" target=\"_blank\" rel=\"noopener\">platform.openai.com</a> 获取，默认 gpt-4o-mini，可在下方修改模型。"
   },
   "optLibreUrl": {
     "message": "LibreTranslate 实例地址"
@@ -313,10 +315,10 @@
     }
   },
   "optAcctSoon": {
-    "message": "AI 翻译档即将上线，敬请期待（免费 Google 档不受影响）"
+    "message": "AI 翻译档即将上线，敬请期待（免费 Fast 档不受影响）"
   },
   "optAcctSignedOut": {
-    "message": "未登录 —— 注册免费，并赠送可用于 AI 翻译档的初始积分。点「登录 / 注册」在官网完成后回来刷新"
+    "message": "未登录 —— 注册免费。点「登录 / 注册」在官网完成后回来刷新"
   },
   "optAcctSignedIn": {
     "message": "已登录：$EMAIL$ · 套餐 $PLAN$ · 余额 $CREDITS$ 积分",
@@ -333,7 +335,7 @@
     }
   },
   "optAcctNextStep": {
-    "message": "余额只有 AI 翻译档会用到。当前引擎仍是免费的 Google 档——切到 Standard 才会开始使用余额。"
+    "message": "余额只有 AI 翻译档会用到。切到 Standard 或 Premium 即可使用积分。"
   },
   "optUseStandard": {
     "message": "切到 Standard"
@@ -435,10 +437,10 @@
     "message": "通信错误"
   },
   "errLoginRequired": {
-    "message": "登录或免费注册后即可使用 Standard 和 Premium。免费的 Google 档无需账号。"
+    "message": "登录或免费注册后即可使用 Standard 和 Premium。免费的 Fast 档无需账号。"
   },
   "errOutOfCredits": {
-    "message": "Standard 和 Premium 的积分已用完。购买积分或订阅后可继续使用；免费的 Google 档不需要积分。"
+    "message": "Standard 和 Premium 的积分已用完。购买积分或订阅后可继续使用；免费的 Fast 档不需要积分。"
   },
   "acctLogIn": {
     "message": "登录"
@@ -446,14 +448,14 @@
   "acctBuyCredits": {
     "message": "购买积分"
   },
-  "acctUseGoogle": {
-    "message": "改用免费 Google"
+  "acctUseFree": {
+    "message": "改用 Fast"
   },
   "acctDismiss": {
     "message": "关闭"
   },
   "errAiSoon": {
-    "message": "AI 翻译档即将上线，暂请使用免费的 Google 档"
+    "message": "AI 翻译档即将上线，暂请使用免费的 Fast 档"
   },
   "errSiteStatus": {
     "message": "官网接口返回 $STATUS$",
@@ -482,7 +484,7 @@
     "message": "欢迎使用 OpenImmersive Translator"
   },
   "welcomeLead": {
-    "message": "装好了！三步学会日常使用，全程隐私优先、数据不经中间服务器。"
+    "message": "三个简单步骤。"
   },
   "welcomeStep1": {
     "message": "整页双语对照"
@@ -506,7 +508,7 @@
     "message": "💡 建议把插件固定到工具栏（点浏览器右上角拼图图标 → 图钉），用起来更顺手。"
   },
   "welcomeEngines": {
-    "message": "默认用免费引擎、零配置即用；想要更高质量翻译，可在「更多设置 → 高级」里配置 DeepL 等。"
+    "message": "Fast 免费，无需登录。默认用微软翻译，失败时依次改用谷歌和 MyMemory。浏览器直连服务商。Standard 和 Premium 使用账户积分。"
   },
   "welcomeStart": {
     "message": "开始使用"
@@ -518,24 +520,258 @@
     "message": "· 整份 PDF 翻译在"
   },
   "extDescShort": {
-    "message": "免费开源的翻译插件：译文显示在每段原文下方，双语对照，保留页面排版。免费引擎无需注册，也可填自己的 DeepL、OpenAI、DeepSeek 密钥。支持划词、悬停和输入框翻译，199 种语言。"
+    "message": "开源、隐私优先的双语对照翻译：网页逐段对照，支持字幕文件。微软、谷歌免费免注册，也可用 AI 或自己的密钥。官网支持 PDF 保留排版翻译。"
   },
   "uiLocale": {
     "message": "zh",
     "description": "Which language this catalogue is written in; language names follow it."
   },
   "extStoreName": {
-    "message": "翻译插件 - 双语对照网页翻译，免费开源 | OpenImmersive"
+    "message": "开源沉浸式翻译 - 网页翻译 | PDF翻译 | AI翻译 | 双语对照 | 隐私优先"
   },
-  "errFastQuota": {"message": "本月 Fast 额度已用完，请下个月再试。"},
-  "acctFastPlus": {"message": "查看 Plus · 每月 1,000 万 Fast 字符"},
+  "errFastQuota": {
+    "message": "本月 Fast 额度已用完，请下个月再试。"
+  },
+  "acctFastPlus": {
+    "message": "查看 Plus · 每月 1,000 万 Fast 字符"
+  },
   "comparePagePrompt": {
     "message": "用 Standard AI 重译本页做个对比，约 $COST$ 积分。",
     "placeholders": {
-      "cost": { "content": "$1" }
+      "cost": {
+        "content": "$1"
+      }
     }
   },
   "comparePageAction": {
     "message": "用 Standard 对比"
+  },
+  "popupSignupAI": {
+    "message": "登录后可使用 Standard 和 Premium"
+  },
+  "popupSignupCredits": {
+    "message": "🎉 免费注册并获得 $COUNT$ AI 积分",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupAccountCredits": {
+    "message": "$COUNT$ 积分",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupStandardRecommended": {
+    "message": "Standard ⭐ 推荐"
+  },
+  "popupTryStandard": {
+    "message": "已登录，$COUNT$ 积分。用 Standard 翻译这页？",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFastFree": {
+    "message": "免费"
+  },
+  "optAutoLanguages": {
+    "message": "总是翻译的语言"
+  },
+  "optModelName": {
+    "message": "模型名称"
+  },
+  "popupChooseProvider": {
+    "message": "选择服务商"
+  },
+  "popupSwitched": {
+    "message": "已切换到 $1"
+  },
+  "welcomeTryTitle": {
+    "message": "安装完成，就在这里试试。"
+  },
+  "welcomePin": {
+    "message": "1. 固定插件"
+  },
+  "welcomePinBody": {
+    "message": "把插件固定到浏览器工具栏。"
+  },
+  "welcomeTry": {
+    "message": "2. 试一试"
+  },
+  "welcomeTranslate": {
+    "message": "翻译"
+  },
+  "welcomeUse": {
+    "message": "3. 翻译网页"
+  },
+  "welcomeUseBody": {
+    "message": "打开网页，按 Alt+T 查看译文。"
+  },
+  "welcomeSignupAI": {
+    "message": "Standard 和 Premium 使用 openimmersive.ai 账户里的积分。"
+  },
+  "welcomeSignup": {
+    "message": "注册"
+  },
+  "welcomeHover": {
+    "message": "悬停翻译"
+  },
+  "welcomeHoverBody": {
+    "message": "按住 Alt 并悬停在段落上即可翻译。"
+  },
+  "welcomeSelect": {
+    "message": "划词翻译"
+  },
+  "welcomeSelectBody": {
+    "message": "选中文字，翻译所选段落。"
+  },
+  "welcomePDF": {
+    "message": "翻译 PDF"
+  },
+  "uiAI": {
+    "message": "AI · 使用积分"
+  },
+  "uiBrowser": {
+    "message": "已按浏览器语言预选。"
+  },
+  "uiChange": {
+    "message": "随时可在弹窗中更改。"
+  },
+  "uiClick": {
+    "message": "点击"
+  },
+  "uiContext": {
+    "message": "结合上下文翻译"
+  },
+  "uiDefault": {
+    "message": "默认"
+  },
+  "uiDevice": {
+    "message": "仅保存在此设备上"
+  },
+  "uiDirect": {
+    "message": "Fast 引擎直连"
+  },
+  "uiFast": {
+    "message": "Fast · 免费，无需登录"
+  },
+  "uiFile": {
+    "message": "翻译文件 →"
+  },
+  "uiFree": {
+    "message": "免费"
+  },
+  "uiKeep": {
+    "message": "继续使用 Fast"
+  },
+  "uiKey": {
+    "message": "自带密钥"
+  },
+  "uiLang": {
+    "message": "选择目标语言"
+  },
+  "uiLater": {
+    "message": "现在不要"
+  },
+  "uiLicense": {
+    "message": "在 GitHub 查看 AGPL-3.0 源码"
+  },
+  "uiLocal": {
+    "message": "密钥保存在本机"
+  },
+  "uiModes": {
+    "message": "双语对照或仅显示译文"
+  },
+  "uiOffer": {
+    "message": "使用 Standard 翻译此页面？"
+  },
+  "uiOffice": {
+    "message": "Office 文件"
+  },
+  "uiOnSite": {
+    "message": "在 openimmersive.ai 上"
+  },
+  "uiOneClick": {
+    "message": "↑ 一键翻译任意页面"
+  },
+  "uiOpen": {
+    "message": "开源"
+  },
+  "uiOpenPage": {
+    "message": "打开页面 →"
+  },
+  "uiPdf": {
+    "message": "PDF 翻译，保留排版"
+  },
+  "uiPdfLink": {
+    "message": "翻译 PDF →"
+  },
+  "uiPin": {
+    "message": "固定到工具栏"
+  },
+  "uiProfessional": {
+    "message": "适用于要求严格的专业文本"
+  },
+  "uiServers": {
+    "message": "不通过我们的服务器"
+  },
+  "uiService": {
+    "message": "翻译服务"
+  },
+  "uiSettings": {
+    "message": "打开设置 →"
+  },
+  "uiSide": {
+    "message": "双语对照"
+  },
+  "uiSign": {
+    "message": "免费注册"
+  },
+  "uiSiteFree": {
+    "message": "可在官网免费使用"
+  },
+  "uiStandard": {
+    "message": "使用 Standard"
+  },
+  "uiStep1": {
+    "message": "步骤1"
+  },
+  "uiStep2": {
+    "message": "步骤2"
+  },
+  "uiStep3": {
+    "message": "步骤3"
+  },
+  "uiSubtitle": {
+    "message": "字幕和文本文件"
+  },
+  "uiThen": {
+    "message": "然后"
+  },
+  "uiTry": {
+    "message": "试译一句"
+  },
+  "uiWeb": {
+    "message": "任何网页"
+  },
+  "cardLogin": {
+    "message": "使用 Standard 和 Premium 需要 AI 积分"
+  },
+  "cardEmpty": {
+    "message": "你的 AI 积分已用完"
+  },
+  "cardBuyBody": {
+    "message": "购买积分可继续使用 Standard 和 Premium。Fast 始终免费。"
+  },
+  "cardLimit": {
+    "message": "本月 AI 用量已达上限"
+  },
+  "cardFast": {
+    "message": "改用 Fast"
   }
 }

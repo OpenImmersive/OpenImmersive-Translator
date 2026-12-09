@@ -1,5 +1,7 @@
 {
-  "optFeatureCounts": {"message": "Share translation feature counts with OpenImmersive (no URLs, file names or text)"},
+  "optFeatureCounts": {
+    "message": "Share translation feature counts with OpenImmersive (no URLs, file names or text)"
+  },
   "extName": {
     "message": "OpenImmersive Translator"
   },
@@ -42,10 +44,10 @@
     "message": "Shortcuts: <kbd>Alt+T</kbd>/<kbd>Alt+A</kbd> translate or restore the page · <kbd>Alt+W</kbd> translate the whole page · <kbd>Alt+Enter</kbd> in a text field writes it in another language"
   },
   "popupPdfLink": {
-    "message": "Translate a PDF file →"
+    "message": "📄 Translate a PDF (keeps layout) →"
   },
   "popupMoreSettings": {
-    "message": "More settings"
+    "message": "Settings"
   },
   "popupUnsupportedPage": {
     "message": "This page cannot be translated"
@@ -117,7 +119,7 @@
     "message": "Sign out"
   },
   "optAccountHintSignedIn": {
-    "message": "Standard and Premium spend this account's credits; the free Google tier needs no account. Sign out here or on the website. The extension never stores your password."
+    "message": "Standard and Premium spend this account's credits; the free Fast tier needs no account. Sign out here or on the website. The extension never stores your password."
   },
   "optSignOutFailed": {
     "message": "Could not sign out: $ERROR$",
@@ -131,7 +133,7 @@
     "message": "Refresh status"
   },
   "optAccountHint": {
-    "message": "Standard and Premium spend credits from your OpenImmersive account; the free Google tier needs no account. The extension never stores your password."
+    "message": "Fast translates free without signing in. Microsoft is the default; Google and MyMemory are fallbacks. The browser connects to each provider directly. Standard and Premium use account credits."
   },
   "optCommon": {
     "message": "Everyday settings"
@@ -194,16 +196,16 @@
     "message": "Translation engine"
   },
   "optEngineFree": {
-    "message": "Free engines (no API key)"
+    "message": "Fast"
   },
   "optEngineGoogle": {
-    "message": "Google Translate ⭐ recommended (default)"
+    "message": "Google Translate"
   },
   "optEngineMicrosoft": {
-    "message": "Microsoft Translator (no key)"
+    "message": "Microsoft Translator"
   },
   "optEngineMyMemory": {
-    "message": "MyMemory (backup)"
+    "message": "MyMemory"
   },
   "optEngineLibre": {
     "message": "LibreTranslate (open source, needs an instance URL)"
@@ -212,22 +214,22 @@
     "message": "AI tiers (uses your website balance, no key needed)"
   },
   "optEngineStandard": {
-    "message": "Standard — context-aware AI translation"
+    "message": "Standard — Context-aware AI translation"
   },
   "optEnginePremium": {
-    "message": "Premium — top model, professional work"
+    "message": "Premium — AI translation for demanding work"
   },
   "optEngineKeyGroup": {
-    "message": "High-quality engines (bring your own API key)"
+    "message": "Custom API key"
   },
   "optEngineDeepL": {
-    "message": "DeepL (highest quality, 500K characters/month free)"
+    "message": "DeepL"
   },
   "optEngineDeepSeek": {
-    "message": "DeepSeek (AI translation, very low cost)"
+    "message": "DeepSeek"
   },
   "optEngineHint": {
-    "message": "Free Google is the default and is enough for everyday reading; if it is rate-limited the extension falls back to Microsoft on its own. The <strong>AI tiers</strong> spend credits from your <a href=\"https://openimmersive.ai\" target=\"_blank\" rel=\"noopener\">website account</a> — log in there in this browser and they work here (the extension stores no credentials). You can also bring your own API key for the engines below."
+    "message": "Fast translates free without signing in. Microsoft is the default; Google and MyMemory are fallbacks. The browser connects to each provider directly. Standard and Premium use account credits."
   },
   "optDeepLKey": {
     "message": "DeepL API key"
@@ -242,13 +244,13 @@
     "message": "DeepSeek API key"
   },
   "optDeepSeekHint": {
-    "message": "Get one at <a href=\"https://platform.deepseek.com\" target=\"_blank\" rel=\"noopener\">platform.deepseek.com</a> — around $0.001 per thousand characters."
+    "message": "Get one at <a href=\"https://platform.deepseek.com\" target=\"_blank\" rel=\"noopener\">platform.deepseek.com</a> — around $$0.001 per thousand characters."
   },
   "optOpenAIKey": {
     "message": "OpenAI API key"
   },
   "optOpenAIHint": {
-    "message": "Get one at <a href=\"https://platform.openai.com\" target=\"_blank\" rel=\"noopener\">platform.openai.com</a>; uses gpt-4o-mini."
+    "message": "Get one at <a href=\"https://platform.openai.com\" target=\"_blank\" rel=\"noopener\">platform.openai.com</a>. The default model is gpt-4o-mini. You can change it below."
   },
   "optLibreUrl": {
     "message": "LibreTranslate instance URL"
@@ -313,10 +315,10 @@
     }
   },
   "optAcctSoon": {
-    "message": "The AI tiers are coming to the extension soon (the free Google tier is unaffected)"
+    "message": "The AI tiers are coming to the extension soon (the free Fast tier is unaffected)"
   },
   "optAcctSignedOut": {
-    "message": "Not signed in — signing up is free and comes with starter credits for the AI tiers. Press \"Log in / Sign up\", finish on the website, then come back and refresh"
+    "message": "Not signed in — signing up is free. Press \"Log in / Sign up\", finish on the website, then come back and refresh"
   },
   "optAcctSignedIn": {
     "message": "Signed in: $EMAIL$ · plan $PLAN$ · balance $CREDITS$ credits",
@@ -333,7 +335,7 @@
     }
   },
   "optAcctNextStep": {
-    "message": "Your balance is only spent by the AI tiers. The engine is still the free Google tier — switch to Standard to start using it."
+    "message": "Your balance is only spent by the AI tiers. Choose Standard or Premium to use your credits."
   },
   "optUseStandard": {
     "message": "Switch to Standard"
@@ -435,10 +437,10 @@
     "message": "communication error"
   },
   "errLoginRequired": {
-    "message": "Log in or sign up free to use Standard and Premium. The free Google tier needs no account."
+    "message": "Log in or sign up free to use Standard and Premium. The free Fast tier needs no account."
   },
   "errOutOfCredits": {
-    "message": "You're out of credits for Standard and Premium. Buy credits or subscribe to keep using them; the free Google tier needs none."
+    "message": "You're out of credits for Standard and Premium. Buy credits or subscribe to keep using them; the free Fast tier needs none."
   },
   "acctLogIn": {
     "message": "Log in"
@@ -446,14 +448,14 @@
   "acctBuyCredits": {
     "message": "Buy credits"
   },
-  "acctUseGoogle": {
-    "message": "Use free Google"
+  "acctUseFree": {
+    "message": "Use Fast"
   },
   "acctDismiss": {
     "message": "Close"
   },
   "errAiSoon": {
-    "message": "The AI tiers are not available in the extension yet — please use the free Google tier for now"
+    "message": "The AI tiers are not available in the extension yet — please use the free Fast tier for now"
   },
   "errSiteStatus": {
     "message": "The website API answered $STATUS$",
@@ -482,7 +484,7 @@
     "message": "Welcome to OpenImmersive Translator"
   },
   "welcomeLead": {
-    "message": "Installed. Three steps and you know the daily workflow — privacy first, nothing routed through a middle server."
+    "message": "Three quick steps."
   },
   "welcomeStep1": {
     "message": "Bilingual whole page"
@@ -506,7 +508,7 @@
     "message": "💡 Pin the extension to the toolbar (puzzle icon at the top right of the browser → pin) — it is much handier that way."
   },
   "welcomeEngines": {
-    "message": "Free engines by default, zero configuration. For higher quality, configure DeepL and others under More settings → Advanced."
+    "message": "Fast translates free without signing in. Microsoft is the default; Google and MyMemory are fallbacks. The browser connects to each provider directly. Standard and Premium use account credits."
   },
   "welcomeStart": {
     "message": "Get started"
@@ -518,24 +520,258 @@
     "message": "· whole-PDF translation lives at"
   },
   "extDescShort": {
-    "message": "Translate extension for bilingual reading: original and translation side by side. Free engines with no account, or your own API key."
+    "message": "Open-source, privacy-first bilingual web & subtitle translator. Free Microsoft/Google, AI or your key. PDFs on openimmersive.ai"
   },
   "uiLocale": {
     "message": "en",
     "description": "Which language this catalogue is written in; language names follow it."
   },
   "extStoreName": {
-    "message": "Translate Extension - Side by Side, Open Source | OpenImmersive"
+    "message": "Open Immersive Translate: AI, Web & PDF Translator | Open Source, Privacy"
   },
-  "errFastQuota": {"message": "This month's Fast limit is used up. Try again next month."},
-  "acctFastPlus": {"message": "View Plus · 10 million Fast characters per month"},
+  "errFastQuota": {
+    "message": "This month's Fast limit is used up. Try again next month."
+  },
+  "acctFastPlus": {
+    "message": "View Plus · 10 million Fast characters per month"
+  },
   "comparePagePrompt": {
     "message": "Try translating this page again with Standard AI. About $COST$ credits.",
     "placeholders": {
-      "cost": { "content": "$1" }
+      "cost": {
+        "content": "$1"
+      }
     }
   },
   "comparePageAction": {
     "message": "Compare with Standard"
+  },
+  "popupSignupAI": {
+    "message": "Log in to use Standard and Premium"
+  },
+  "popupSignupCredits": {
+    "message": "🎉 Sign up free and get $COUNT$ AI credits",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupAccountCredits": {
+    "message": "$COUNT$ credits",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupStandardRecommended": {
+    "message": "Standard ⭐ recommended"
+  },
+  "popupTryStandard": {
+    "message": "Signed in with $COUNT$ credits. Translate this page with Standard?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupFastFree": {
+    "message": "Free"
+  },
+  "optAutoLanguages": {
+    "message": "Languages to always translate"
+  },
+  "optModelName": {
+    "message": "Model name"
+  },
+  "popupChooseProvider": {
+    "message": "Choose provider"
+  },
+  "popupSwitched": {
+    "message": "Switched to $1"
+  },
+  "welcomeTryTitle": {
+    "message": "You're set. Try it right here."
+  },
+  "welcomePin": {
+    "message": "1. Pin it"
+  },
+  "welcomePinBody": {
+    "message": "Pin the extension to your browser toolbar."
+  },
+  "welcomeTry": {
+    "message": "2. Try it"
+  },
+  "welcomeTranslate": {
+    "message": "Translate"
+  },
+  "welcomeUse": {
+    "message": "3. Translate a page"
+  },
+  "welcomeUseBody": {
+    "message": "Open a web page and press Alt+T to see its translation."
+  },
+  "welcomeSignupAI": {
+    "message": "Standard and Premium use credits from your openimmersive.ai account."
+  },
+  "welcomeSignup": {
+    "message": "Sign up"
+  },
+  "welcomeHover": {
+    "message": "Hover translation"
+  },
+  "welcomeHoverBody": {
+    "message": "Hold Alt over a paragraph to translate it."
+  },
+  "welcomeSelect": {
+    "message": "Selection translation"
+  },
+  "welcomeSelectBody": {
+    "message": "Select text to translate a passage."
+  },
+  "welcomePDF": {
+    "message": "Translate a PDF"
+  },
+  "uiService": {
+    "message": "Service"
+  },
+  "uiSide": {
+    "message": "Side by side"
+  },
+  "uiOffer": {
+    "message": "Use Standard to translate this page?"
+  },
+  "uiStandard": {
+    "message": "Use Standard"
+  },
+  "uiKeep": {
+    "message": "Keep Fast"
+  },
+  "uiLang": {
+    "message": "Pick your language"
+  },
+  "uiBrowser": {
+    "message": "Pre-selected from your browser."
+  },
+  "uiChange": {
+    "message": "Change it anytime in the popup."
+  },
+  "uiTry": {
+    "message": "Try it"
+  },
+  "uiPin": {
+    "message": "Pin to toolbar"
+  },
+  "uiClick": {
+    "message": "Click"
+  },
+  "uiThen": {
+    "message": "then"
+  },
+  "uiOneClick": {
+    "message": "↑ one click to translate any page"
+  },
+  "uiSign": {
+    "message": "Sign up free"
+  },
+  "uiLater": {
+    "message": "Not now"
+  },
+  "uiWeb": {
+    "message": "Any web page"
+  },
+  "uiModes": {
+    "message": "Side by side or translation only"
+  },
+  "uiOpenPage": {
+    "message": "Open a page →"
+  },
+  "uiPdf": {
+    "message": "PDF, layout kept"
+  },
+  "uiOnSite": {
+    "message": "On openimmersive.ai"
+  },
+  "uiPdfLink": {
+    "message": "Translate a PDF →"
+  },
+  "uiSubtitle": {
+    "message": "Subtitle & text files"
+  },
+  "uiSettings": {
+    "message": "Open settings →"
+  },
+  "uiOffice": {
+    "message": "Office files"
+  },
+  "uiSiteFree": {
+    "message": "Free on the website"
+  },
+  "uiFile": {
+    "message": "Translate a file →"
+  },
+  "uiOpen": {
+    "message": "Open source"
+  },
+  "uiLicense": {
+    "message": "AGPL-3.0 on GitHub"
+  },
+  "uiDirect": {
+    "message": "Fast goes direct"
+  },
+  "uiServers": {
+    "message": "Not through our servers"
+  },
+  "uiLocal": {
+    "message": "Keys stay local"
+  },
+  "uiDevice": {
+    "message": "Saved on this device only"
+  },
+  "uiStep1": {
+    "message": "Step 1"
+  },
+  "uiStep2": {
+    "message": "Step 2"
+  },
+  "uiStep3": {
+    "message": "Step 3"
+  },
+  "uiFast": {
+    "message": "Fast · free, no sign-in"
+  },
+  "uiAI": {
+    "message": "AI · uses credits"
+  },
+  "uiFree": {
+    "message": "Free"
+  },
+  "uiKey": {
+    "message": "Your key"
+  },
+  "uiDefault": {
+    "message": "Default"
+  },
+  "uiContext": {
+    "message": "Context-aware AI translation"
+  },
+  "uiProfessional": {
+    "message": "For demanding, professional text"
+  },
+  "cardLogin": {
+    "message": "Standard and Premium need AI credits"
+  },
+  "cardEmpty": {
+    "message": "You're out of AI credits"
+  },
+  "cardBuyBody": {
+    "message": "Buy credits to keep using Standard and Premium. Fast stays free."
+  },
+  "cardLimit": {
+    "message": "You've reached this month's AI limit"
+  },
+  "cardFast": {
+    "message": "Use Fast instead"
   }
 }

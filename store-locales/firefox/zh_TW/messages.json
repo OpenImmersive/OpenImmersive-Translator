@@ -1,8 +1,8 @@
 {
   "extStoreName": {
-    "message": "翻譯擴充功能 - 雙語對照，免費開源 | OpenImmersive"
+    "message": "開源沉浸式翻譯 - 網頁翻譯 | PDF翻譯 | AI翻譯 | 隱私優先"
   },
   "extDescShort": {
-    "message": "免費開源的翻譯擴充功能：譯文顯示在每段原文下方，雙語對照，保留頁面版面。免費引擎不用註冊，也可填自己的 DeepL、OpenAI、DeepSeek 金鑰。支援選取、懸停和輸入框翻譯，199 種語言。"
+    "message": "開源、隱私優先的雙語對照翻譯：網頁逐段對照，支援字幕檔。微軟、Google 免費免註冊，也可用 AI 或自己的金鑰。官網支援 PDF 保留版面翻譯。"
   }
 }

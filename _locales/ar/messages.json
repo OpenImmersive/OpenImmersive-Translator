@@ -1,29 +1,348 @@
 {
-  "optFeatureCounts": {"message": "مشاركة عدد مرات استخدام ميزات الترجمة مع OpenImmersive دون عناوين الصفحات أو أسماء الملفات أو النصوص"},
+  "optFeatureCounts": {
+    "message": "مشاركة عدد مرات استخدام ميزات الترجمة مع OpenImmersive دون عناوين الصفحات أو أسماء الملفات أو النصوص"
+  },
   "extStoreName": {
-    "message": "إضافة ترجمة - ترجمة صفحات الويب ثنائية اللغة، مجانية | OpenImmersive"
+    "message": "Open Immersive Translate: مترجم ذكي للويب وPDF | مفتوح المصدر وخاص"
   },
   "extDescShort": {
-    "message": "إضافة ترجمة للقراءة بلغتين: النص الأصلي وترجمته أسفل كل فقرة. محركات مجانية بدون حساب، أو مفتاح API الخاص بك."
+    "message": "مترجم ثنائي اللغة مفتوح المصدر وخاص للويب والترجمات. Microsoft/Google مجاناً أو ذكاء اصطناعي أو مفتاحك. PDF على openimmersive.ai"
   },
-  "errFastQuota": {"message": "نفد حد Fast لهذا الشهر. جرّب مجددًا الشهر المقبل."},
-  "acctFastPlus": {"message": "عرض Plus · 10 ملايين حرف Fast شهريًا"},
+  "errFastQuota": {
+    "message": "نفد حد Fast لهذا الشهر. جرّب مجددًا الشهر المقبل."
+  },
+  "acctFastPlus": {
+    "message": "عرض Plus · 10 ملايين حرف Fast شهريًا"
+  },
   "errOutOfCredits": {
     "message": "رصيدك غير كافٍ لاستخدام Standard أو Premium. اشترِ رصيدًا أو اشترك للمتابعة، أو استخدم محرّك Google المجاني."
   },
   "acctBuyCredits": {
     "message": "شراء رصيد"
   },
-  "acctUseGoogle": {
-    "message": "استخدام Google مجانًا"
+  "acctUseFree": {
+    "message": "استخدام Fast"
   },
   "comparePagePrompt": {
     "message": "أعد ترجمة هذه الصفحة باستخدام الذكاء الاصطناعي Standard للمقارنة. التكلفة نحو $COST$ رصيد.",
     "placeholders": {
-      "cost": { "content": "$1" }
+      "cost": {
+        "content": "$1"
+      }
     }
   },
   "comparePageAction": {
     "message": "قارن مع Standard"
+  },
+  "popupFastFree": {
+    "message": "مجاني"
+  },
+  "optAutoLanguages": {
+    "message": "اللغات المراد ترجمتها دائمًا"
+  },
+  "optModelName": {
+    "message": "اسم النموذج"
+  },
+  "optEngineFree": {
+    "message": "Fast"
+  },
+  "optEngineKeyGroup": {
+    "message": "مفتاح API مخصص"
+  },
+  "popupChooseProvider": {
+    "message": "اختر مزود خدمة"
+  },
+  "optEngineStandard": {
+    "message": "Standard — ترجمة بالذكاء الاصطناعي تراعي السياق"
+  },
+  "optEnginePremium": {
+    "message": "Premium — ترجمة بالذكاء الاصطناعي للمهام المعقدة"
+  },
+  "optEngineMicrosoft": {
+    "message": "Microsoft Translator"
+  },
+  "optEngineGoogle": {
+    "message": "Google Translate"
+  },
+  "optEngineMyMemory": {
+    "message": "MyMemory"
+  },
+  "optEngineDeepL": {
+    "message": "DeepL"
+  },
+  "optEngineDeepSeek": {
+    "message": "DeepSeek"
+  },
+  "optEngineHint": {
+    "message": "Fast مجاني ولا يتطلب تسجيل الدخول. الخدمة الافتراضية هي Microsoft، ثم Google وMyMemory عند التعذّر. يتصل المتصفح بمزودي الخدمة مباشرةً. يستخدم Standard وPremium رصيد الحساب."
+  },
+  "optAccountHint": {
+    "message": "Fast مجاني ولا يتطلب تسجيل الدخول. الخدمة الافتراضية هي Microsoft، ثم Google وMyMemory عند التعذّر. يتصل المتصفح بمزودي الخدمة مباشرةً. يستخدم Standard وPremium رصيد الحساب."
+  },
+  "welcomeEngines": {
+    "message": "Fast مجاني ولا يتطلب تسجيل الدخول. الخدمة الافتراضية هي Microsoft، ثم Google وMyMemory عند التعذّر. يتصل المتصفح بمزودي الخدمة مباشرةً. يستخدم Standard وPremium رصيد الحساب."
+  },
+  "acctDismiss": {
+    "message": "يغلق"
+  },
+  "acctLogIn": {
+    "message": "تسجيل الدخول"
+  },
+  "extName": {
+    "message": "OpenImmersive Translator"
+  },
+  "optReplace": {
+    "message": "الترجمة فقط"
+  },
+  "optShow": {
+    "message": "يعرض"
+  },
+  "popupAccountCredits": {
+    "message": "$COUNT$ ساعة معتمدة",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupAllLanguages": {
+    "message": "جميع اللغات $COUNT$...",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupAlwaysSite": {
+    "message": "قم بترجمة هذا الموقع دائمًا"
+  },
+  "popupHover": {
+    "message": "قم بالتحويم على الترجمة (اضغط مع الاستمرار على Alt فوق الفقرة)"
+  },
+  "popupMoreSettings": {
+    "message": "إعدادات"
+  },
+  "popupPdfLink": {
+    "message": "📄 ترجمة ملف PDF (يحتفظ بالتخطيط) →"
+  },
+  "popupSignupAI": {
+    "message": "سجّل الدخول لاستخدام Standard وPremium"
+  },
+  "popupSignupCredits": {
+    "message": "🎉 سجل مجانًا واحصل على $COUNT$ رصيدًا من الذكاء الاصطناعي",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupSwitched": {
+    "message": "تم التحويل إلى $1"
+  },
+  "popupTranslatePage": {
+    "message": "ترجمة هذه الصفحة"
+  },
+  "popupTryStandard": {
+    "message": "تم تسجيل الدخول بـ $COUNT$ نقطة. ترجمة هذه الصفحة مع Standard؟",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAI": {
+    "message": "الذكاء الاصطناعي · يستخدم الاعتمادات"
+  },
+  "uiBrowser": {
+    "message": "تم تحديدها مسبقًا من متصفحك."
+  },
+  "uiChange": {
+    "message": "قم بتغييره في أي وقت في النافذة المنبثقة."
+  },
+  "uiClick": {
+    "message": "انقر"
+  },
+  "uiContext": {
+    "message": "ترجمة الذكاء الاصطناعي المدركة للسياق"
+  },
+  "uiDefault": {
+    "message": "تقصير"
+  },
+  "uiDevice": {
+    "message": "تم الحفظ على هذا الجهاز فقط"
+  },
+  "uiDirect": {
+    "message": "Fast يذهب مباشرة"
+  },
+  "uiFast": {
+    "message": "Fast · مجاني، بدون تسجيل دخول"
+  },
+  "uiFile": {
+    "message": "ترجمة ملف →"
+  },
+  "uiFree": {
+    "message": "مجاني"
+  },
+  "uiKeep": {
+    "message": "احتفظ برقم Fast"
+  },
+  "uiKey": {
+    "message": "مفتاح API الخاص بك"
+  },
+  "uiLang": {
+    "message": "اختر لغتك"
+  },
+  "uiLater": {
+    "message": "ليس الآن"
+  },
+  "uiLicense": {
+    "message": "AGPL-3.0 على GitHub"
+  },
+  "uiLocal": {
+    "message": "تبقى المفاتيح محلية"
+  },
+  "uiModes": {
+    "message": "جنبًا إلى جنب أو الترجمة فقط"
+  },
+  "uiOffer": {
+    "message": "هل تريد استخدام Standard لترجمة هذه الصفحة؟"
+  },
+  "uiOffice": {
+    "message": "ملفات المكتب"
+  },
+  "uiOnSite": {
+    "message": "على openimmersive.ai"
+  },
+  "uiOneClick": {
+    "message": "↑ نقرة واحدة لترجمة أي صفحة"
+  },
+  "uiOpen": {
+    "message": "مفتوح المصدر"
+  },
+  "uiOpenPage": {
+    "message": "افتح الصفحة →"
+  },
+  "uiPdf": {
+    "message": "PDF، تم الاحتفاظ بالتخطيط"
+  },
+  "uiPdfLink": {
+    "message": "ترجمة ملف PDF →"
+  },
+  "uiPin": {
+    "message": "تثبيت على شريط الأدوات"
+  },
+  "uiProfessional": {
+    "message": "للحصول على نص احترافي ومتطلب"
+  },
+  "uiServers": {
+    "message": "وليس من خلال خوادمنا"
+  },
+  "uiService": {
+    "message": "خدمة"
+  },
+  "uiSettings": {
+    "message": "افتح الإعدادات →"
+  },
+  "uiSide": {
+    "message": "جنبا إلى جنب"
+  },
+  "uiSign": {
+    "message": "سجل مجانا"
+  },
+  "uiSiteFree": {
+    "message": "مجانا على الموقع"
+  },
+  "uiStandard": {
+    "message": "استخدم Standard"
+  },
+  "uiStep1": {
+    "message": "الخطوة 1"
+  },
+  "uiStep2": {
+    "message": "الخطوة 2"
+  },
+  "uiStep3": {
+    "message": "الخطوة 3"
+  },
+  "uiSubtitle": {
+    "message": "الترجمة والملفات النصية"
+  },
+  "uiThen": {
+    "message": "ثم"
+  },
+  "uiTry": {
+    "message": "جربه"
+  },
+  "uiWeb": {
+    "message": "أي صفحة ويب"
+  },
+  "welcomeHover": {
+    "message": "تحوم الترجمة"
+  },
+  "welcomeHoverBody": {
+    "message": "اضغط باستمرار على Alt فوق فقرة لترجمتها."
+  },
+  "welcomeLead": {
+    "message": "ثلاث خطوات سريعة."
+  },
+  "welcomePDF": {
+    "message": "ترجمة ملف PDF"
+  },
+  "welcomePin": {
+    "message": "1. قم بتثبيته"
+  },
+  "welcomePinBody": {
+    "message": "قم بتثبيت الامتداد على شريط أدوات المتصفح الخاص بك."
+  },
+  "welcomeSelect": {
+    "message": "ترجمة التحديد"
+  },
+  "welcomeSelectBody": {
+    "message": "حدد النص لترجمة مقطع."
+  },
+  "welcomeSignup": {
+    "message": "اشتراك"
+  },
+  "welcomeSignupAI": {
+    "message": "يستخدم Standard وPremium رصيد حسابك على openimmersive.ai."
+  },
+  "welcomeTitle": {
+    "message": "مرحبًا بك في مترجم OpenImmersive"
+  },
+  "welcomeTranslate": {
+    "message": "يترجم"
+  },
+  "welcomeTry": {
+    "message": "2. جربه"
+  },
+  "welcomeTryTitle": {
+    "message": "لقد انتهيت. جربه هنا."
+  },
+  "welcomeUse": {
+    "message": "3. ترجمة صفحة"
+  },
+  "welcomeUseBody": {
+    "message": "افتح صفحة ويب واضغط على Alt+T لرؤية ترجمتها."
+  },
+  "cardLogin": {
+    "message": "يتطلب استخدام Standard وPremium أرصدة ذكاء اصطناعي"
+  },
+  "cardEmpty": {
+    "message": "نفدت أرصدة الذكاء الاصطناعي"
+  },
+  "cardBuyBody": {
+    "message": "اشترِ أرصدة لمواصلة استخدام Standard وPremium. يظل Fast مجانيًا."
+  },
+  "cardLimit": {
+    "message": "بلغت حد استخدام الذكاء الاصطناعي لهذا الشهر"
+  },
+  "cardFast": {
+    "message": "استخدام Fast بدلاً من ذلك"
+  },
+  "optSignIn": {
+    "message": "تسجيل الدخول / إنشاء حساب"
+  },
+  "optAcctSignedOut": {
+    "message": "لم تسجّل الدخول. التسجيل مجاني. اضغط على «تسجيل الدخول / إنشاء حساب»، وأكمل الخطوات على الموقع ثم عُد وحدّث الصفحة."
   }
 }

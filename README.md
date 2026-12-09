@@ -91,3 +91,7 @@ For commercial closed-source use, please contact the project maintainer for a se
 ### Optional usage counts
 
 Usage reporting is off by default. Enable it in Settings to count starts of page, hover, selection, input-field and file translation. Reports contain only the feature name, without page URLs, file names, source text or translations.
+
+### Publishing store updates
+
+On the day a new version becomes available in a browser store, publish its corresponding source on `main` and tag that commit `v<manifest version>`. Run `node build-store.mjs` and compare the unpacked files with the submitted Chrome, Edge and Firefox packages before pushing the branch and tag together. Edge uses the Chrome build.

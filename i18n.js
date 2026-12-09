@@ -70,8 +70,19 @@
     return out;
   }
 
+  function homeLink(surface) {
+    const locale = (api?.i18n?.getUILanguage?.() || 'en').toLowerCase().replace(/_/g, '-');
+    const language = locale.split('-')[0];
+    const route = language === 'zh' ? (/(?:^|-)(hant|tw|hk|mo)(?:-|$)/.test(locale) ? '/zh-tw' : '/zh') :
+      ['ja','ko','es','pt','ru'].includes(language) ? '/' + language : '/';
+    const url = new URL(route, 'https://openimmersive.ai');
+    url.search = new URLSearchParams({ utm_source: 'extension', utm_medium: surface, utm_content: 'logo' }).toString();
+    return url.href;
+  }
+
   function apply(root) {
     const scope = root || document;
+    scope.querySelectorAll("a[data-site-logo]").forEach(link => { link.href = homeLink(link.dataset.siteLogo); });
     scope.querySelectorAll('[data-i18n]').forEach((el) => {
       el.textContent = t(el.getAttribute('data-i18n'));
     });
@@ -102,5 +113,10 @@
     }
   }
 
-  return { t, apply, isZh, langLabel };
+  function signupText(credits, fallback = 'popupSignupAI') {
+    return Number.isInteger(credits) && credits > 0
+      ? t('popupSignupCredits', String(credits)) : t(fallback);
+  }
+
+  return { signupText, t, apply, isZh, langLabel, homeLink };
 });

@@ -1,8 +1,8 @@
 {
   "extStoreName": {
-    "message": "Çeviri eklentisi - iki dilli | OpenImmersive"
+    "message": "Open Immersive Translate: YZ, web ve PDF çeviri"
   },
   "extDescShort": {
-    "message": "İki dilli okuma için çeviri eklentisi: özgün metin ve çevirisi alt alta. Hesapsız ücretsiz motorlar ya da kendi API anahtarınız."
+    "message": "Açık kaynak, gizli, çift dilli çeviri: web ve altyazı. Ücretsiz Microsoft/Google, YZ ya da kendi anahtarın. PDF: openimmersive.ai"
   }
 }

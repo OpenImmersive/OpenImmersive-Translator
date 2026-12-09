@@ -1,29 +1,348 @@
 {
-  "optFeatureCounts": {"message": "Chia sẻ số lần dùng từng tính năng dịch với OpenImmersive (không gồm URL, tên tệp hay văn bản)"},
+  "optFeatureCounts": {
+    "message": "Chia sẻ số lần dùng từng tính năng dịch với OpenImmersive (không gồm URL, tên tệp hay văn bản)"
+  },
   "extStoreName": {
-    "message": "Tiện ích dịch - dịch trang web song ngữ, mã nguồn mở | OpenImmersive"
+    "message": "Open Immersive Translate: Dịch AI, web và PDF | Mã nguồn mở, riêng tư"
   },
   "extDescShort": {
-    "message": "Tiện ích dịch để đọc song ngữ: bản gốc và bản dịch nằm ngay dưới mỗi đoạn. Công cụ miễn phí không cần tài khoản, hoặc khóa API."
+    "message": "Trình dịch song ngữ mã nguồn mở, riêng tư cho web và phụ đề. Microsoft/Google miễn phí, AI hoặc khóa riêng. PDF: openimmersive.ai"
   },
-  "errFastQuota": {"message": "Đã hết hạn mức Fast tháng này. Hãy thử lại vào tháng sau."},
-  "acctFastPlus": {"message": "Xem Plus · 10 triệu ký tự Fast mỗi tháng"},
+  "errFastQuota": {
+    "message": "Đã hết hạn mức Fast tháng này. Hãy thử lại vào tháng sau."
+  },
+  "acctFastPlus": {
+    "message": "Xem Plus · 10 triệu ký tự Fast mỗi tháng"
+  },
   "errOutOfCredits": {
     "message": "Bạn không đủ tín dụng để dùng Standard hoặc Premium. Hãy mua tín dụng hoặc đăng ký gói để tiếp tục, hoặc dùng Google Dịch miễn phí."
   },
   "acctBuyCredits": {
     "message": "Mua tín dụng"
   },
-  "acctUseGoogle": {
-    "message": "Dùng Google Dịch miễn phí"
+  "acctUseFree": {
+    "message": "Dùng Fast"
   },
   "comparePagePrompt": {
     "message": "Dịch lại trang này bằng AI Standard để so sánh. Khoảng $COST$ tín dụng.",
     "placeholders": {
-      "cost": { "content": "$1" }
+      "cost": {
+        "content": "$1"
+      }
     }
   },
   "comparePageAction": {
     "message": "So sánh với Standard"
+  },
+  "popupFastFree": {
+    "message": "Miễn phí"
+  },
+  "optAutoLanguages": {
+    "message": "Ngôn ngữ luôn dịch"
+  },
+  "optModelName": {
+    "message": "Tên mô hình"
+  },
+  "optEngineFree": {
+    "message": "Fast"
+  },
+  "optEngineKeyGroup": {
+    "message": "Khóa API tùy chỉnh"
+  },
+  "popupChooseProvider": {
+    "message": "Chọn nhà cung cấp"
+  },
+  "optEngineStandard": {
+    "message": "Standard — Dịch bằng AI có xét ngữ cảnh"
+  },
+  "optEnginePremium": {
+    "message": "Premium — Dịch bằng AI cho nội dung khó"
+  },
+  "optEngineMicrosoft": {
+    "message": "Microsoft Translator"
+  },
+  "optEngineGoogle": {
+    "message": "Google Translate"
+  },
+  "optEngineMyMemory": {
+    "message": "MyMemory"
+  },
+  "optEngineDeepL": {
+    "message": "DeepL"
+  },
+  "optEngineDeepSeek": {
+    "message": "DeepSeek"
+  },
+  "optEngineHint": {
+    "message": "Fast miễn phí và không cần đăng nhập. Microsoft là mặc định. Nếu không thành công, tiện ích thử lần lượt Google và MyMemory. Trình duyệt kết nối trực tiếp với từng nhà cung cấp. Standard và Premium dùng điểm của tài khoản."
+  },
+  "optAccountHint": {
+    "message": "Fast miễn phí và không cần đăng nhập. Microsoft là mặc định. Nếu không thành công, tiện ích thử lần lượt Google và MyMemory. Trình duyệt kết nối trực tiếp với từng nhà cung cấp. Standard và Premium dùng điểm của tài khoản."
+  },
+  "welcomeEngines": {
+    "message": "Fast miễn phí và không cần đăng nhập. Microsoft là mặc định. Nếu không thành công, tiện ích thử lần lượt Google và MyMemory. Trình duyệt kết nối trực tiếp với từng nhà cung cấp. Standard và Premium dùng điểm của tài khoản."
+  },
+  "acctDismiss": {
+    "message": "Đóng"
+  },
+  "acctLogIn": {
+    "message": "Đăng nhập"
+  },
+  "extName": {
+    "message": "OpenImmersive Translator"
+  },
+  "optReplace": {
+    "message": "Chỉ dịch"
+  },
+  "optShow": {
+    "message": "Trình diễn"
+  },
+  "popupAccountCredits": {
+    "message": "$COUNT$ tín chỉ",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupAllLanguages": {
+    "message": "Tất cả $COUNT$ ngôn ngữ…",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupAlwaysSite": {
+    "message": "Luôn dịch trang web này"
+  },
+  "popupHover": {
+    "message": "Dịch di chuột (giữ Alt trên một đoạn văn)"
+  },
+  "popupMoreSettings": {
+    "message": "Cài đặt"
+  },
+  "popupPdfLink": {
+    "message": "📄 Dịch PDF (giữ bố cục) →"
+  },
+  "popupSignupAI": {
+    "message": "Đăng nhập để sử dụng Standard và Premium"
+  },
+  "popupSignupCredits": {
+    "message": "🎉 Đăng ký miễn phí và nhận $COUNT$ tín dụng AI",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupSwitched": {
+    "message": "Đã chuyển sang $1"
+  },
+  "popupTranslatePage": {
+    "message": "Dịch trang này"
+  },
+  "popupTryStandard": {
+    "message": "Đăng nhập với $COUNT$ tín dụng. Dịch trang này bằng Standard?",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "uiAI": {
+    "message": "AI · sử dụng tín dụng"
+  },
+  "uiBrowser": {
+    "message": "Được chọn trước từ trình duyệt của bạn."
+  },
+  "uiChange": {
+    "message": "Thay đổi nó bất cứ lúc nào trong cửa sổ bật lên."
+  },
+  "uiClick": {
+    "message": "nhấp chuột"
+  },
+  "uiContext": {
+    "message": "Bản dịch AI nhận biết ngữ cảnh"
+  },
+  "uiDefault": {
+    "message": "Mặc định"
+  },
+  "uiDevice": {
+    "message": "Chỉ lưu trên thiết bị này"
+  },
+  "uiDirect": {
+    "message": "Fast đi thẳng"
+  },
+  "uiFast": {
+    "message": "Fast · miễn phí, không cần đăng nhập"
+  },
+  "uiFile": {
+    "message": "Dịch một tập tin →"
+  },
+  "uiFree": {
+    "message": "Miễn phí"
+  },
+  "uiKeep": {
+    "message": "Giữ Fast"
+  },
+  "uiKey": {
+    "message": "Khóa API riêng"
+  },
+  "uiLang": {
+    "message": "Chọn ngôn ngữ của bạn"
+  },
+  "uiLater": {
+    "message": "Không phải bây giờ"
+  },
+  "uiLicense": {
+    "message": "AGPL-3.0 trên GitHub"
+  },
+  "uiLocal": {
+    "message": "Chìa khóa vẫn ở địa phương"
+  },
+  "uiModes": {
+    "message": "Cạnh nhau hoặc chỉ dịch"
+  },
+  "uiOffer": {
+    "message": "Sử dụng Standard để dịch trang này?"
+  },
+  "uiOffice": {
+    "message": "Tập tin văn phòng"
+  },
+  "uiOnSite": {
+    "message": "Trên openimmersive.ai"
+  },
+  "uiOneClick": {
+    "message": "↑ một cú nhấp chuột để dịch bất kỳ trang nào"
+  },
+  "uiOpen": {
+    "message": "Nguồn mở"
+  },
+  "uiOpenPage": {
+    "message": "Mở một trang →"
+  },
+  "uiPdf": {
+    "message": "PDF, bố cục được giữ nguyên"
+  },
+  "uiPdfLink": {
+    "message": "Dịch PDF →"
+  },
+  "uiPin": {
+    "message": "Ghim vào thanh công cụ"
+  },
+  "uiProfessional": {
+    "message": "Dành cho văn bản đòi hỏi khắt khe và chuyên nghiệp"
+  },
+  "uiServers": {
+    "message": "Không thông qua máy chủ của chúng tôi"
+  },
+  "uiService": {
+    "message": "Dịch vụ"
+  },
+  "uiSettings": {
+    "message": "Mở cài đặt →"
+  },
+  "uiSide": {
+    "message": "Bên cạnh nhau"
+  },
+  "uiSign": {
+    "message": "Đăng ký miễn phí"
+  },
+  "uiSiteFree": {
+    "message": "Miễn phí trên trang web"
+  },
+  "uiStandard": {
+    "message": "Sử dụng Standard"
+  },
+  "uiStep1": {
+    "message": "Bước 1"
+  },
+  "uiStep2": {
+    "message": "Bước 2"
+  },
+  "uiStep3": {
+    "message": "Bước 3"
+  },
+  "uiSubtitle": {
+    "message": "Tệp phụ đề và văn bản"
+  },
+  "uiThen": {
+    "message": "sau đó"
+  },
+  "uiTry": {
+    "message": "Hãy thử nó"
+  },
+  "uiWeb": {
+    "message": "Bất kỳ trang web nào"
+  },
+  "welcomeHover": {
+    "message": "Dịch di chuột"
+  },
+  "welcomeHoverBody": {
+    "message": "Giữ Alt trên một đoạn văn để dịch nó."
+  },
+  "welcomeLead": {
+    "message": "Ba bước nhanh chóng."
+  },
+  "welcomePDF": {
+    "message": "Dịch một bản PDF"
+  },
+  "welcomePin": {
+    "message": "1. Ghim nó"
+  },
+  "welcomePinBody": {
+    "message": "Ghim tiện ích mở rộng vào thanh công cụ trình duyệt của bạn."
+  },
+  "welcomeSelect": {
+    "message": "Dịch tuyển chọn"
+  },
+  "welcomeSelectBody": {
+    "message": "Chọn văn bản để dịch một đoạn văn."
+  },
+  "welcomeSignup": {
+    "message": "Đăng ký"
+  },
+  "welcomeSignupAI": {
+    "message": "Standard và Premium sử dụng tín dụng trong tài khoản openimmersive.ai của bạn."
+  },
+  "welcomeTitle": {
+    "message": "Chào mừng bạn đến với Trình dịch OpenImmersive"
+  },
+  "welcomeTranslate": {
+    "message": "Dịch"
+  },
+  "welcomeTry": {
+    "message": "2. Hãy thử nó"
+  },
+  "welcomeTryTitle": {
+    "message": "Bạn đã sẵn sàng. Hãy thử nó ngay tại đây."
+  },
+  "welcomeUse": {
+    "message": "3. Dịch một trang"
+  },
+  "welcomeUseBody": {
+    "message": "Mở một trang web và nhấn Alt+T để xem bản dịch của nó."
+  },
+  "cardLogin": {
+    "message": "Cần tín dụng AI để dùng Standard và Premium"
+  },
+  "cardEmpty": {
+    "message": "Bạn đã hết tín dụng AI"
+  },
+  "cardBuyBody": {
+    "message": "Mua tín dụng để tiếp tục dùng Standard và Premium. Fast vẫn miễn phí."
+  },
+  "cardLimit": {
+    "message": "Bạn đã đạt giới hạn AI của tháng này"
+  },
+  "cardFast": {
+    "message": "Chuyển sang Fast"
+  },
+  "optSignIn": {
+    "message": "Đăng nhập / Đăng ký"
+  },
+  "optAcctSignedOut": {
+    "message": "Bạn chưa đăng nhập. Đăng ký miễn phí. Chọn “Đăng nhập / Đăng ký”, hoàn tất trên trang web, sau đó quay lại và làm mới trang."
   }
 }

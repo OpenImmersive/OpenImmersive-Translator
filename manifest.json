@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extStoreName__",
-  "version": "1.19.4",
-  "description": "__MSG_extDescShort__",
+  "version": "1.19.7",
+  "description": "__MSG_extDesc__",
   "author": "OpenImmersive",
   "homepage_url": "https://github.com/OpenImmersive/OpenImmersive-Translator",
   "icons": {
@@ -50,6 +50,26 @@
     "http://*/*",
     "https://*/*"
   ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "pdf/lib/pdf.worker.min.js",
+        "pdf/lib/fonts/NotoSansCJK.ttf",
+        "pdf/lib/worker.min.js",
+        "pdf/lib/tesseract-core-simd.wasm.js",
+        "pdf/lib/tesseract-core-simd.wasm",
+        "pdf/lib/tesseract-core-simd-lstm.wasm.js",
+        "pdf/lib/tesseract-core-simd-lstm.wasm",
+        "pdf/lib/eng.traineddata.gz"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
   "options_ui": {
     "page": "options.html",
     "open_in_tab": true
