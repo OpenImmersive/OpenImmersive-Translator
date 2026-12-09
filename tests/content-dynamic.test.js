@@ -188,45 +188,10 @@ describe('content added after translation', () => {
 
 // ─── 2. 站内跳转 ──────────────────────────────────────────────────────────────
 
-// OpenImmersive-Translator#2. Keep the intended assertions below. Only the
-// shipped navigation ReferenceError is an expected failure, not any other
-// error or assertion. Jest must flag an unexpected pass once the bug is fixed.
-let unexpectedNavigationError;
-afterEach(() => {
-  if (unexpectedNavigationError) {
-    const error = unexpectedNavigationError;
-    unexpectedNavigationError = undefined;
-    throw error;
-  }
-});
-
-function knownNavigationBug(name, scenario) {
-  test.failing(name, async () => {
-    let knownError;
-    function capture(event) {
-      if (event.error?.name === 'ReferenceError' && event.error.message === 'resume is not defined'
-          && event.error.stack.includes('onPageChange')) {
-        knownError = event.error;
-        event.preventDefault();
-      }
-    }
-    window.addEventListener('error', capture);
-    try {
-      await scenario(() => { if (knownError) throw knownError; });
-    } catch (error) {
-      if (error !== knownError) unexpectedNavigationError = error;
-      throw error;
-    } finally {
-      window.removeEventListener('error', capture);
-    }
-    if (knownError) throw knownError;
-  });
-}
-
 describe('in-site navigation', () => {
   afterEach(() => { history.replaceState(null, '', '/'); });
 
-  knownNavigationBug('a URL change resets the per-page counts and translates the new page', async (assertNavigationSucceeded) => {
+  test('a URL change resets the per-page counts and translates the new page', async () => {
     main().appendChild(para('Timeline item one has a sentence worth translating.'));
     main().appendChild(para('Timeline item two has another sentence to translate.'));
     await fns.translatePage();
@@ -237,7 +202,6 @@ describe('in-site navigation', () => {
     main().appendChild(para('The opened post shows its full text on a new route.'));
     main().appendChild(para('A reply under the post is also part of the new page.'));
     await wait(1200);
-    assertNavigationSucceeded();
 
     expect(fns.state.pageKey).toBe(location.href);
     expect(fns.state.isTranslated).toBe(true);
@@ -245,7 +209,7 @@ describe('in-site navigation', () => {
     for (const p of main().querySelectorAll('p')) expect(p.dataset.yllDone).toBe('1');
   });
 
-  knownNavigationBug('a node that kept a stale translated flag across navigation is translated again', async (assertNavigationSucceeded) => {
+  test('a node that kept a stale translated flag across navigation is translated again', async () => {
     const p = para('Post title on the list page before the user opens it.');
     main().appendChild(p);
     await fns.translatePage();
@@ -255,7 +219,6 @@ describe('in-site navigation', () => {
     history.pushState(null, '', '/r/sub/comments/abc');
     p.textContent = 'The post page reuses this node for the post body text.';
     await wait(1200);
-    assertNavigationSucceeded();
 
     expect(translationOf(p)).toBe('译:The post page reuses this node for the post body text.');
   });
@@ -812,7 +775,7 @@ describe('an AI-tier account refusal stops the page', () => {
   });
 
   // 测试者的复现：翻到一半额度用完，再站内跳转，进度条停在 0% 不消失
-  knownNavigationBug('an in-site navigation after the refusal shows no progress bar and sends nothing', async (assertNavigationSucceeded) => {
+  test('an in-site navigation after the refusal shows no progress bar and sends nothing', async () => {
     engine = 'oi-standard';
     main().appendChild(para('Timeline item translated before the credits ran out.', { onscreen: true }));
     await fns.translatePage();
@@ -825,7 +788,6 @@ describe('an AI-tier account refusal stops the page', () => {
     history.pushState(null, '', '/status/456');
     main().appendChild(para('The opened post on the new route, still visible.', { onscreen: true }));
     await wait(1200);
-    assertNavigationSucceeded();
 
     expect(messages.length).toBe(first);
     expect(document.getElementById('yll-progress').style.display).toBe('none');

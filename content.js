@@ -1415,7 +1415,7 @@
       // 新页面重新计数、重新登记；旧页面还在途的块落地时已脱离文档，自然作废
       resetQueues();
       state.totalCount = 0;
-      state.translatedCount = resume ? document.querySelectorAll('[data-yll-done]').length : 0;
+      state.translatedCount = 0;
       state.failedCount = 0;
       state.lastError = '';
       // 新内容大多已被动态翻译接住；这一轮补的是框架复用、只是从隐藏变可见的节点
