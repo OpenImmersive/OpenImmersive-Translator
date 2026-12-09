@@ -1426,12 +1426,12 @@ describe('links in translation-only mode', () => {
     expect(document.getElementById('p').outerHTML).toBe(PARA);
   });
 
-  test('bilingual mode sends no link markers', async () => {
+  test('bilingual mode preserves link markers for switching display modes', async () => {
     fns.setDisplayMode('bilingual');
     engine(() => '开始之前请阅读官方文档和Rust书籍。');
     document.body.innerHTML = PARA;
     await fns.translateBlock(document.getElementById('p'));
-    expect(sent[0]).toBe('Read the official documentation and the Rust book before you start.');
+    expect(sent[0]).toBe('Read the <a1>official documentation</a1> and the <a2>Rust book</a2> before you start.');
   });
 });
 

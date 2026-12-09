@@ -26,6 +26,7 @@ beforeAll(() => {
     runtime: {
       onMessage: { addListener: () => {} },
       sendMessage: (m) => {
+        if (m.type !== 'translate') return Promise.resolve(null);
         sent.push(m.text);
         return wait(delayOf(m.text)).then(() => ({ success: true, translation: '译:' + m.text }));
       }

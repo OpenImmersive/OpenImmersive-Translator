@@ -16,6 +16,7 @@ function loadBg({ fetchImpl, storageData = {} } = {}) {
   const listeners = { message: null, command: null };
 
   const ctx = vm.createContext({
+    AbortController,
     browser: {
       storage: {
         local: {
@@ -123,17 +124,6 @@ describe('translate (router)', () => {
   test('returns empty string for whitespace-only text', async () => {
     const ctx = loadBg();
     expect(await ctx.translate({ text: '   ', engine: 'google', targetLang: 'zh-CN' })).toBe('');
-  });
-
-  test('routes unknown engine to google', async () => {
-    let calledUrl = '';
-    const fetch = (url) => {
-      calledUrl = url;
-      return Promise.resolve({ ok: true, json: () => Promise.resolve([[['ok', 'test']]]) });
-    };
-    const ctx = loadBg({ fetchImpl: fetch });
-    await ctx.translate({ text: 'Hello', engine: 'nonexistent', targetLang: 'zh-CN' });
-    expect(calledUrl).toContain('translate.googleapis.com');
   });
 
   test('routes mymemory engine to mymemory', async () => {
@@ -511,7 +501,7 @@ describe('site AI tiers (oi-standard / oi-premium)', () => {
       fetchImpl: () => Promise.resolve({ ok: false, status: 401, json: () => Promise.resolve({}) }),
     });
     await expect(ctx.translate({ text: 'Hi', engine: 'oi-standard', targetLang: 'zh-CN' }))
-      .rejects.toThrow('Log in or sign up free to use Standard and Premium. The free Google tier needs no account.');
+      .rejects.toThrow('Log in or sign up free to use Standard and Premium. The free Fast tier needs no account.');
   });
 
   test('402 from the site becomes a top-up hint', async () => {
@@ -776,6 +766,13 @@ describe('translateFree (free engines back each other up)', () => {
     impl.hits = hits;
     return impl;
   }
+
+  test('an unknown engine defaults to Microsoft', async () => {
+    const fetchImpl = chainFetch();
+    const ctx = loadBg({ fetchImpl });
+    expect(await ctx.translate({ text: 'Hello', engine: 'unknown', targetLang: 'zh-CN' })).toBe('MS译');
+    expect(fetchImpl.hits[0]).toContain('bing.com');
+  });
 
   test('google first when nothing has failed', async () => {
     const fetchImpl = chainFetch();

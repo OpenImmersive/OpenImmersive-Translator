@@ -23,7 +23,11 @@ beforeAll(() => {
     storage: { local: { get: () => Promise.resolve({ targetLang: 'zh-CN', engine: 'google' }) } },
     runtime: {
       onMessage: { addListener: () => {} },
-      sendMessage: (msg) => { sent.push(msg.text); return Promise.resolve({ success: true, translation: '测试翻译' }); },
+      sendMessage: (msg) => {
+        if (msg.type !== 'translate') return Promise.resolve(null);
+        sent.push(msg.text);
+        return Promise.resolve({ success: true, translation: '测试翻译' });
+      },
     },
     i18n: require('./i18n-stub').i18n,
   };
@@ -149,7 +153,7 @@ test('@mentions inside a post stay in the text sent', async () => {
   const post = document.getElementById('m');
   expect(fns.collectBlocks()).toContain(post);
   await fns.translateBlock(post);
-  expect(sent[0]).toMatch(/Thanks to @alexbenzer\.com for the update/);
+  expect(sent[0]).toContain('Thanks to <a1>@alexbenzer.com</a1> for the update');
   expect(sent[0]).not.toMatch(/1\/5/);
 });
 

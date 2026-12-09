@@ -13,6 +13,7 @@ const SRC = fs.readFileSync(path.join(__dirname, '..', 'background.js'), 'utf8')
 
 function loadBg({ fetchImpl, storageData = {} } = {}) {
   const ctx = vm.createContext({
+    AbortController,
     YLSensitive,
     browser: {
       storage: {

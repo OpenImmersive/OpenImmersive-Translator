@@ -78,22 +78,24 @@ describe('popup status line', () => {
     expect(chrome.tabs.create).toHaveBeenCalledWith({ url: 'https://openimmersive.ai/?login=1' });
   });
 
-  test('a plain status line stays plain text', async () => {
+  test('successful translation hides the status line and offers restore', async () => {
     await loadPopup();
     chrome.tabs.sendMessage = jest.fn(async () => ({ status: 'done', isTranslated: true, count: 3 }));
     document.getElementById('btnTranslate').click();
     await new Promise(r => setTimeout(r, 0));
     expect(document.querySelector('#statusText a')).toBeNull();
-    expect(document.getElementById('statusText').textContent).toBe('3 paragraphs translated');
+    expect(document.getElementById('status').hidden).toBe(true);
+    expect(document.getElementById('btnTranslate').textContent).toBe('Show original');
   });
 });
 
 describe('popup account prompt (the site refused the page)', () => {
-  const MSG = 'Log in or sign up free to use Standard and Premium. The free Google tier needs no account.';
-  const shown = (id) => document.getElementById(id).style.display !== 'none';
+  const MSG = 'Log in or sign up free to use Standard and Premium. The free Fast tier needs no account.';
+  const shown = (id) => !document.getElementById(id).hidden;
 
   async function refusedBy(code) {
     const loaded = await loadPopup({ engine: 'oi-standard' });
+    if (code !== 'login_required') chrome.runtime.sendMessage.mockResolvedValue({ success: true, available: true, user: { email: 'test@example.org', credits: 0 } });
     chrome.tabs.create = jest.fn();
     chrome.tabs.sendMessage = jest.fn(async () => ({ status: 'done', isTranslated: false, count: 0, error: MSG, code, site: 'https://openimmersive.ai' }));
     document.getElementById('btnTranslate').click();
@@ -101,14 +103,15 @@ describe('popup account prompt (the site refused the page)', () => {
     return loaded;
   }
 
-  test('signed out: the prompt itself, no "Engine failed:" prefix, with Log in and Use free Google', async () => {
+  test('signed out: the prompt itself, no "Engine failed:" prefix, with Log in and Use Fast', async () => {
     await refusedBy('login_required');
-    expect(document.getElementById('statusText').textContent).toBe(MSG);
+    expect(document.getElementById('cardTitle').textContent).toBe('Standard and Premium need AI credits');
     expect(shown('acctActions')).toBe(true);
     expect(shown('btnAcctLogin')).toBe(true);
     expect(shown('btnAcctBuy')).toBe(false);
-    expect(shown('btnAcctGoogle')).toBe(true);
+    expect(shown('btnAcctFree')).toBe(true);
     document.getElementById('btnAcctLogin').click();
+    await new Promise(r => setTimeout(r, 0));
     expect(chrome.runtime.sendMessage).toHaveBeenCalledWith({ type: 'oiLogin' });
   });
 
@@ -120,29 +123,36 @@ describe('popup account prompt (the site refused the page)', () => {
     expect(chrome.tabs.create).toHaveBeenCalledWith({ url: 'https://openimmersive.ai/#pricing' });
   });
 
-  test('Use free Google saves the engine and translates the page with it', async () => {
+  test('Use Fast after a login prompt selects Microsoft and enables translation', async () => {
     const { storage } = await refusedBy('login_required');
-    chrome.tabs.sendMessage = jest.fn(async (_id, m) => (m.type === 'translatePage' ? { status: 'done', count: 4 } : { status: 'removed' }));
-    document.getElementById('btnAcctGoogle').click();
+    chrome.tabs.sendMessage.mockClear();
+    document.getElementById('btnAcctFree').click();
     await new Promise(r => setTimeout(r, 0));
-    await new Promise(r => setTimeout(r, 0));
-    expect(storage.engine).toBe('google');
-    const types = chrome.tabs.sendMessage.mock.calls.map(c => c[1]);
-    expect(types[0]).toEqual({ type: 'removeTranslations' });
-    expect(types[1]).toMatchObject({ type: 'translatePage', engine: 'google' });
-    expect(document.getElementById('statusText').textContent).toBe('4 paragraphs translated');
+    expect(storage.engine).toBe('microsoft');
+    expect(chrome.tabs.sendMessage).not.toHaveBeenCalled();
+    expect(document.getElementById('btnTranslate').disabled).toBe(false);
     expect(shown('acctActions')).toBe(false);
+  });
+
+  test('Use Fast resumes after running out of credits', async () => {
+    await refusedBy('out_of_credits');
+    chrome.tabs.sendMessage.mockResolvedValue({ status: 'done', count: 4 });
+    document.getElementById('btnAcctFree').click();
+    await new Promise(r => setTimeout(r, 0));
+    expect(chrome.tabs.sendMessage).toHaveBeenCalledWith(1, { type: 'resumeWithFast', targetLang: 'zh-CN', engine: 'microsoft' });
+    expect(document.getElementById('btnTranslate').textContent).toBe('Show original');
   });
 
   test('opening the popup on a page that was already refused shows the prompt', async () => {
     await loadPopup({}, { isTranslated: false, isTranslating: false, translatedCount: 0, error: MSG, code: 'login_required', site: 'https://openimmersive.ai' });
-    expect(document.getElementById('statusText').textContent).toBe(MSG);
+    expect(document.getElementById('cardTitle').textContent).toBe('Standard and Premium need AI credits');
     expect(shown('btnAcctLogin')).toBe(true);
   });
 
-  test('credits running out part-way: the prompt and Buy credits, and the button still restores', async () => {
+  test('credits running out part-way: the prompt and Buy credits, and the restore button is disabled', async () => {
     await loadPopup({}, { isTranslated: true, isTranslating: false, translatedCount: 4, error: 'out', code: 'out_of_credits', site: 'https://openimmersive.ai' });
-    expect(document.getElementById('statusText').textContent).toBe('out');
+    expect(document.getElementById('cardTitle').textContent).toBe("You're out of AI credits");
+    expect(document.getElementById('btnTranslate').disabled).toBe(true);
     expect(shown('btnAcctBuy')).toBe(true);
     expect(document.getElementById('btnTranslate').textContent).toBe('Show original');
   });

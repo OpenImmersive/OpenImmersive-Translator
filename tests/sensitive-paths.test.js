@@ -31,6 +31,7 @@ let fns;
 function loadBackground(storageData) {
   let listener = null;
   const ctx = vm.createContext({
+    AbortController,
     YLSensitive,
     browser: {
       storage: { local: { get: (keys) => Promise.resolve(Object.fromEntries(keys.filter(k => k in storageData).map(k => [k, storageData[k]]))) } },

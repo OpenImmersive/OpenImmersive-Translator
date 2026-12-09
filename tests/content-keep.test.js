@@ -26,7 +26,11 @@ beforeAll(() => {
     storage: { local: { get: () => Promise.resolve({ targetLang: 'zh-CN', engine: 'google' }) } },
     runtime: {
       onMessage: { addListener: () => {} },
-      sendMessage: (m) => { sent.push(m.text); return Promise.resolve({ success: true, translation: reply(m.text) }); }
+      sendMessage: (m) => {
+        if (m.type !== 'translate') return Promise.resolve(null);
+        sent.push(m.text);
+        return Promise.resolve({ success: true, translation: reply(m.text) });
+      }
     },
     i18n: require('./i18n-stub').i18n
   };
