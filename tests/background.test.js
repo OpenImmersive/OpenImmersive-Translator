@@ -914,3 +914,23 @@ describe('OPENI-060 localized login', () => {
     expect(ctx.browser.tabs.create).toHaveBeenCalledWith({ url: 'https://openimmersive.ai/?login=1' });
   });
 });
+
+describe('custom chat translation', () => {
+  const request = { engine: 'custom', text: 'Hello', targetLang: 'fr' };
+  test.each(['', 'http://example.org', 'https://user@localhost', 'https://example.org?key=x', 'https://example.org/#foo'])('rejects %s without fallback', async base => {
+    const fetchImpl = jest.fn();
+    const ctx = loadBg({ fetchImpl, storageData: { customApi: { base, model: 'demo', key: 'separate' } } });
+    await expect(ctx.translate(request)).rejects.toThrow();
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+  test('does not reuse OpenAI credentials or disclose error bodies', async () => {
+    const customApi = { base: 'https://example.org/api/v1', model: 'demo' };
+    const fetchImpl = jest.fn(async () => ({ ok: false, status: 429, text: async () => 'private detail' }));
+    const ctx = loadBg({ fetchImpl, storageData: { customApi, apiKeys: { openai: 'original' } } });
+    await expect(ctx.translate(request)).rejects.toThrow();
+    expect(fetchImpl).not.toHaveBeenCalled();
+    customApi.key = 'separate';
+    await expect(ctx.translate(request)).rejects.toThrow(/^API error 429$/);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+});

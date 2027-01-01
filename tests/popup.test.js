@@ -166,3 +166,19 @@ describe('popup account prompt (the site refused the page)', () => {
     expect(shown('acctActions')).toBe(false);
   });
 });
+
+test('custom engine needs its own complete settings before activation', async () => {
+  const { storage } = await loadPopup({ engine: 'microsoft', apiKeys: { openai: 'original' } });
+  const select = document.getElementById('service');
+  async function choose() {
+    select.value = 'custom';
+    select.dispatchEvent(new Event('change'));
+    await new Promise(resolve => setTimeout(resolve, 0));
+  }
+  await choose();
+  expect(storage.engine).toBe('microsoft');
+  expect(chrome.runtime.openOptionsPage).toHaveBeenCalledTimes(1);
+  storage.customApi = { base: 'https://example.org/v1', model: 'demo', key: 'separate' };
+  await choose();
+  expect(storage.engine).toBe('custom');
+});

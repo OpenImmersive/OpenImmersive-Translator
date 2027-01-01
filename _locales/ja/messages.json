@@ -1,4 +1,10 @@
 {
+  "optCompat": {
+    "message": "OpenAI 互換"
+  },
+  "optCompatHint": {
+    "message": "信頼できる HTTPS ベース URL、モデル ID、専用の API キーを入力してください。本文が送信され、リクエストごとに課金される場合があります。"
+  },
   "optFeatureCounts": {
     "message": "翻訳機能の利用回数を OpenImmersive に共有する（URL、ファイル名、テキストは含みません）"
   },

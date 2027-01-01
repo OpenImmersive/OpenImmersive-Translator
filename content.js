@@ -611,6 +611,7 @@
   if (api.storage && api.storage.onChanged) {
     api.storage.onChanged.addListener((changes, area) => {
       if (area !== 'local') return;
+      if (changes.customApi) customRevision++;
       if (changes.engine) {
         state.engine = changes.engine.newValue || state.engine;
         halted = null;
@@ -1433,8 +1434,10 @@
   const MEMO_MAX = 1000;
   const memo = new Map();
 
+  let customRevision = 0;
   function memoKey(text) {
-    return state.engine + '\u0000' + state.sourceLang + '\u0000' + state.targetLang + '\u0000' + text;
+    const engine = state.engine === 'custom' ? 'custom:' + customRevision : state.engine;
+    return engine + '\u0000' + state.sourceLang + '\u0000' + state.targetLang + '\u0000' + text;
   }
 
   function remember(key, translation) {

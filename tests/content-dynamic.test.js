@@ -1075,3 +1075,17 @@ describe('the account prompt after a refusal', () => {
     expect(fns.shouldTranslate(notice().querySelector('.yll-acct-text'))).toBe(false);
   });
 });
+
+test('switching a custom model invalidates previously translated text', async () => {
+  engine = 'custom';
+  const text = 'A paragraph whose translation depends on the current custom model.';
+  main().appendChild(para(text, { onscreen: true }));
+  await fns.translatePage();
+  fns.removeTranslations();
+  await fns.translatePage();
+  expect(messages).toEqual([text]);
+  fns.removeTranslations();
+  storageListener({ customApi: { newValue: { model: 'another' } } }, 'local');
+  await fns.translatePage();
+  expect(messages).toEqual([text, text]);
+});

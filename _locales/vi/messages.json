@@ -1,4 +1,10 @@
 {
+  "optCompat": {
+    "message": "Tương thích OpenAI"
+  },
+  "optCompatHint": {
+    "message": "Nhập URL gốc HTTPS đáng tin cậy, ID mô hình và khóa API riêng. Máy chủ nhận văn bản và có thể tính phí cho mỗi yêu cầu."
+  },
   "optFeatureCounts": {
     "message": "Chia sẻ số lần dùng từng tính năng dịch với OpenImmersive (không gồm URL, tên tệp hay văn bản)"
   },

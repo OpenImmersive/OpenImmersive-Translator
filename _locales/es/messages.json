@@ -1,4 +1,10 @@
 {
+  "optCompat": {
+    "message": "Compatible con OpenAI"
+  },
+  "optCompatHint": {
+    "message": "Introduce una URL base HTTPS de confianza, el ID del modelo y una clave de API independiente. El servidor recibe el texto y puede cobrar por solicitud."
+  },
   "optFeatureCounts": {
     "message": "Compartir con OpenImmersive el número de usos de cada función de traducción, sin URL, nombres de archivo ni texto"
   },

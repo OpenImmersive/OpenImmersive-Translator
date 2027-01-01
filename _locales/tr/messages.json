@@ -1,4 +1,10 @@
 {
+  "optCompat": {
+    "message": "OpenAI uyumlu"
+  },
+  "optCompatHint": {
+    "message": "Güvendiğiniz bir HTTPS temel adresi, model kimliği ve ayrı bir API anahtarı girin. Sunucu metni alır ve her istek için ücret alabilir."
+  },
   "optFeatureCounts": {
     "message": "Çeviri özelliklerinin kullanım sayılarını OpenImmersive ile paylaş (URL, dosya adı veya metin içermez)"
   },

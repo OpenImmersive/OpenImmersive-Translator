@@ -219,7 +219,7 @@ async function compareOffer(chars, tabId) {
 async function translate({ text, engine, targetLang, sourceLang = 'auto' }, onFallback) {
   if (!text || !text.trim()) return '';
 
-  const { apiKeys = {}, apiModels = {}, sensitiveMask = false } = await storageGet(['apiKeys', 'apiModels', 'sensitiveMask']);
+  const { apiKeys = {}, apiModels = {}, customApi, sensitiveMask = false } = await storageGet(['apiKeys', 'apiModels', 'customApi', 'sensitiveMask']);
 
   // 脱敏：发送前在本地把敏感信息换成占位符，翻译返回后还原
   let masked = null;
@@ -233,6 +233,7 @@ async function translate({ text, engine, targetLang, sourceLang = 'auto' }, onFa
     case 'oi-standard': result = await translateViaSite(text, targetLang, sourceLang, 'standard'); break;
     case 'oi-premium':  result = await translateViaSite(text, targetLang, sourceLang, 'premium'); break;
     case 'deepl':     result = await translateDeepL(text, targetLang, sourceLang, apiKeys.deepl); break;
+    case 'custom':    result = await translateCustom(text, targetLang, customApi); break;
     case 'openai':    result = await translateOpenAI(text, targetLang, sourceLang, apiKeys.openai, apiModels.openai); break;
     case 'deepseek':  result = await translateDeepSeek(text, targetLang, sourceLang, apiKeys.deepseek, apiModels.deepseek); break;
     case 'libretranslate': result = await translateLibre(text, targetLang, sourceLang, apiKeys.libretranslate_url, apiKeys.libretranslate); break;
@@ -592,8 +593,19 @@ async function translateDeepSeek(text, targetLang, sourceLang, apiKey, model) {
   );
 }
 
+async function translateCustom(text, targetLang, config) {
+  let url;
+  try { url = new URL(config?.base); } catch {}
+  if (url?.protocol !== 'https:' || url.username || url.password || /[?#]/.test(config.base) ||
+      !config.model?.trim() || !config.key?.trim()) {
+    throw new Error(T('optCompatHint'));
+  }
+  const endpoint = url.href.replace(/\/+$/, '') + '/chat/completions';
+  return callOpenAICompat(endpoint, config.model, config.key, text, targetLang, true);
+}
+
 // OpenAI兼容接口通用实现
-async function callOpenAICompat(endpoint, model, apiKey, text, targetLang) {
+async function callOpenAICompat(endpoint, model, apiKey, text, targetLang, custom = false) {
   const langName = LANG_NAMES[targetLang] || targetLang;
   // 脱敏占位符必须原样穿过 LLM，否则无法还原
   const piiNote = text.includes('__PII_')
@@ -602,6 +614,7 @@ async function callOpenAICompat(endpoint, model, apiKey, text, targetLang) {
 
   const resp = await fetch(endpoint, {
     method: 'POST',
+    ...(custom ? { redirect: 'error', credentials: 'omit' } : {}),
     headers: {
       'Authorization': `Bearer ${apiKey}`,
       'Content-Type': 'application/json'
@@ -615,18 +628,25 @@ async function callOpenAICompat(endpoint, model, apiKey, text, targetLang) {
         },
         { role: 'user', content: text }
       ],
-      ...(/^gpt-5|^o[0-9]/i.test(model)
+      ...(custom ? {} : /^gpt-5|^o[0-9]/i.test(model)
         ? { max_completion_tokens: 4096 }
         : { temperature: 0.1, max_tokens: 2048 }),
-      ...(endpoint.startsWith('https://api.deepseek.com/') ? { thinking: { type: 'disabled' } } : {})
+      ...(!custom && endpoint.startsWith('https://api.deepseek.com/') ? { thinking: { type: 'disabled' } } : {})
     })
   });
 
   if (!resp.ok) {
+    if (custom) throw new Error(`API error ${resp.status}`);
     const errText = await resp.text().catch(() => '');
     throw new Error(`API error ${resp.status}: ${errText.substring(0, 100)}`);
   }
 
+  if (custom) {
+    const data = await resp.json().catch(() => null);
+    const answer = data?.choices?.[0]?.message?.content;
+    if (typeof answer !== 'string' || !answer.trim()) throw new Error('Invalid chat completion');
+    return answer.trim();
+  }
   const data = await resp.json();
   return data.choices[0].message.content.trim();
 }

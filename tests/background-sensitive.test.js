@@ -147,3 +147,22 @@ describe('acronyms on the free engines', () => {
     expect(bodies[0].messages[1].content).toBe('An LLM runs on a GPU.');
   });
 });
+
+test('custom endpoints get only the masked prompt and their own key', async () => {
+  const customApi = { base: 'https://example.org/v1', model: 'local/model', key: 'separate' };
+  const fetchImpl = jest.fn(async (url, options) => {
+    expect(url).toBe('https://example.org/v1/chat/completions');
+    expect(options.headers.Authorization).toBe('Bearer separate');
+    expect(options.redirect).toBe('error');
+    const payload = JSON.parse(options.body);
+    expect(payload.model).toBe(customApi.model);
+    const content = payload.messages[1].content;
+    expect(content).toContain('__PII_PHONE_1__');
+    expect(content).not.toContain('13812345678');
+    return { ok: true, json: async () => ({ choices: [{ message: { content } }] }) };
+  });
+  const ctx = loadBg({ fetchImpl, storageData: { sensitiveMask: true, customApi, apiKeys: { openai: 'original' } } });
+  const text = '日本語 한글 São Paulo 🎨 '.repeat(80) + '13812345678';
+  expect(await ctx.translate({ text, engine: 'custom', targetLang: 'en' })).toBe(text);
+  expect(fetchImpl).toHaveBeenCalledTimes(1);
+});
