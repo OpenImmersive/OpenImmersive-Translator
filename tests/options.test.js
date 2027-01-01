@@ -115,3 +115,22 @@ describe('options account card: signed-in and signed-out states', () => {
     expect(shown('btnOiLogout')).toBe(true);
   });
 });
+
+test('custom translation keeps its own key and clears it when changing servers', async () => {
+  const { storage } = await loadOptions({ stored: { apiKeys: { openai: 'original' } }, auth: signedIn });
+  const field = id => document.getElementById(id);
+  field('defEngine').value = 'custom';
+  field('customBase').value = 'https://example.org/v1/';
+  field('customModel').value = 'my/model';
+  field('customKey').value = 'separate';
+  field('btnSave').click();
+  await new Promise(resolve => setTimeout(resolve, 0));
+  expect(storage.engine).toBe('custom');
+  expect(storage.apiKeys.openai).toBe('original');
+  expect(storage.customApi).toEqual({ base: 'https://example.org/v1', model: 'my/model', key: 'separate' });
+  field('customBase').value = 'https://example.net/v1';
+  field('customBase').dispatchEvent(new Event('input'));
+  expect(field('customKey').value).toBe('');
+  field('btnSave').click();
+  expect(storage.customApi.base).toBe('https://example.org/v1');
+});

@@ -24,7 +24,7 @@ function fillLanguageSelects() {
 async function loadSettings() {
   fillLanguageSelects();
   const data = await getStorage([
-    'targetLang', 'engine', 'displayMode', 'apiKeys', 'apiModels', 'sensitiveMask', 'floatBall', 'autoTranslateLangs',
+    'targetLang', 'engine', 'displayMode', 'apiKeys', 'apiModels', 'customApi', 'sensitiveMask', 'floatBall', 'autoTranslateLangs',
     'hoverTranslate', 'hoverKey', 'selectionTranslate',
     'inputTranslate', 'inputTargetLang', 'shareFeatureCounts'
   ]);
@@ -53,6 +53,9 @@ async function loadSettings() {
   for (const option of document.getElementById('autoTranslateLangs').options) option.selected = autoLanguages.has(option.value);
   document.getElementById('openaiModel').value = data.apiModels?.openai || '';
   document.getElementById('deepseekModel').value = data.apiModels?.deepseek || '';
+  document.getElementById('customBase').value = data.customApi?.base || '';
+  document.getElementById('customModel').value = data.customApi?.model || '';
+  document.getElementById('customKey').value = data.customApi?.key || '';
   const keys = data.apiKeys || {};
   document.getElementById('keyDeepL').value = keys.deepl || '';
   document.getElementById('keyDeepSeek').value = keys.deepseek || '';
@@ -75,8 +78,29 @@ document.getElementById('featureCounts').addEventListener('change', async ({ tar
 
 // ===== 保存设置 =====
 
+document.getElementById('customBase').addEventListener('input', () => {
+  document.getElementById('customKey').value = '';
+});
+
 document.getElementById('btnSave').addEventListener('click', async () => {
+  const baseField = document.getElementById('customBase');
+  const base = baseField.value.trim().replace(/\/+$/, '');
+  const model = document.getElementById('customModel').value.trim();
+  const key = document.getElementById('customKey').value.trim();
+  const selected = document.getElementById('defEngine').value === 'custom';
+  if (selected || base || model || key) {
+    let url;
+    try { url = new URL(base); } catch {}
+    if (url?.protocol !== 'https:' || url.username || url.password || url.search || url.hash ||
+        !model || !key || /[?#]/.test(base)) {
+      baseField.setCustomValidity(t('optCompatHint'));
+      baseField.reportValidity();
+      return;
+    }
+  }
+  baseField.setCustomValidity('');
   const settings = {
+    customApi: base ? { base, model, key } : null,
     targetLang: document.getElementById('defLang').value,
     displayMode: document.getElementById('selDisplayMode').value,
     hoverTranslate: document.getElementById('swHover').checked,

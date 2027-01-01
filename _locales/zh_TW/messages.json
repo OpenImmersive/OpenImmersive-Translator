@@ -1,4 +1,10 @@
 {
+  "optCompat": {
+    "message": "OpenAI 相容介面"
+  },
+  "optCompatHint": {
+    "message": "請填寫可信任的 HTTPS 基礎網址、模型 ID 和獨立的 API 金鑰。文字將傳送至此服務，可能按次收費。"
+  },
   "optFeatureCounts": {
     "message": "向 OpenImmersive 分享翻譯功能使用次數（不含網址、檔名或文字）"
   },

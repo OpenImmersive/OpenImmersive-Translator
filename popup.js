@@ -62,7 +62,7 @@ const serviceButton = document.getElementById('serviceButton');
 const serviceDialog = document.getElementById('serviceDialog');
 const groupTitles = [t('uiFast'),t('uiAI'),t('optEngineKeyGroup')];
 const tags = [t('uiFree'),'AI',t('uiKey')];
-const colors = ['#00a4ef','#4285f4','#7a8aa0','#2869b7','#5b45d6','#0f2b46','#4d6bfe','#111'];
+const colors = ['#00a4ef','#4285f4','#7a8aa0','#2869b7','#5b45d6','#0f2b46','#4d6bfe','#111','#506673'];
 function engineIcon(option) {
   const icon = document.createElement('span');
   icon.className = 'engineIcon';
@@ -117,6 +117,14 @@ service.addEventListener('change', async () => {
   if (AI_ENGINES.includes(choice) && !accountState?.user) {
     await refreshPopupAccount(false);
     if (!accountState?.user) { engine = choice; syncTierPicker(); showSignin(); return; }
+  }
+  if (choice === 'custom') {
+    const {customApi} = await getStorage(['customApi']);
+    if (!customApi?.key || !customApi.model || !customApi.base) {
+      syncTierPicker();
+      api.runtime.openOptionsPage();
+      return;
+    }
   }
   if (['deepl','deepseek','openai'].includes(choice)) {
     const {apiKeys} = await getStorage(['apiKeys']);

@@ -53,6 +53,14 @@ The vision is to make AI-powered translation more trustworthy, easier to use, an
 
 **From source (Firefox):** in `manifest.json`, replace the `background` block with `{"scripts": ["sensitive-mask.js", "background.js"]}`, then load via `about:debugging` → *Load Temporary Add-on*.
 
+## Translating with a custom model
+
+Under **Settings → Advanced**, choose **OpenAI-compatible** and enter the HTTPS base URL, model ID and a separate API key for a service you trust. Save settings and try a short selection first. The service receives the text and may charge for every request, including automatic translation.
+
+For example, with Deftrouter use `https://api.deftrouter.com/v1` and `google-gemini-3-5-flash-lite` if available to your account. The extension appends `/chat/completions` to the base URL. Use an API key issued for that endpoint. A chat subscription alone does not supply an API key.
+
+Changing the URL clears the key field. To remove this configuration, switch to another engine, clear all three fields and save. The built-in OpenAI settings are independent.
+
 ## How sensitive-data masking works
 
 ```

@@ -245,6 +245,7 @@
               <option value="deepl">DeepL</option>
               <option value="deepseek">DeepSeek</option>
               <option value="openai">OpenAI</option>
+              <option value="custom" data-i18n="optCompat">OpenAI-compatible</option>
             </optgroup>
             <option value="libretranslate" data-i18n="optEngineLibre">LibreTranslate (instance URL)</option>
           </select>
@@ -282,6 +283,20 @@
           <input type="text" id="openaiModel" list="openaiModels" placeholder="gpt-4o-mini" maxlength="160" />
           <datalist id="openaiModels"><option value="gpt-4o-mini"></option><option value="gpt-4o"></option></datalist>
           <p class="hint" data-i18n-html="optOpenAIHint"></p>
+        </div>
+
+        <div class="sub-block">
+          <div class="sub-title" data-i18n="optCompat">OpenAI-compatible</div>
+          <p class="hint" id="customHelp" data-i18n="optCompatHint"></p>
+          <label for="customBase">HTTPS API URL</label>
+          <input type="text" id="customBase" placeholder="https://example.org/v1" aria-describedby="customHelp" />
+          <label for="customModel" data-i18n="optModelName">Model name</label>
+          <input type="text" id="customModel" />
+          <label for="customKey">API key</label>
+          <div class="input-group">
+            <input type="password" id="customKey" autocomplete="off" />
+            <button class="btn-show" data-i18n="optShow" data-target="customKey">Show</button>
+          </div>
         </div>
 
         <div class="sub-block">
